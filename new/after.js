@@ -18,6 +18,10 @@ f.addEventListener('submit',e=>{e.preventDefault();const n=inp.value.trim();if(n
  const set=()=>{fit();const n=cn.textContent.trim();let h=7;for(const c of n.toLowerCase())h=(h*31+c.codePointAt(0))>>>0;const t='UV '+(window.noteOf?noteOf(n=='You'?'':n).no:'000')+' 2027';for(const e of sn)e.textContent=t};set();new MutationObserver(set).observe(cn,{childList:true,characterData:true,subtree:true})}}
 // Once the film is over, the two buttons up top come back
 {const f=$('.film');if(f&&'IntersectionObserver'in window)new IntersectionObserver(([e])=>document.body.classList.toggle('pg',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'0px 0px -40% 0px'}).observe(f)}
+// Phones: one caption line under each reel, for the photo that is in view
+for(const r of document.querySelectorAll('.reel')){const c=r.nextElementSibling,bs=[...r.children];if(!c||!c.classList.contains('rc'))continue;let k=-1;
+ const upd=()=>{const s=bs[0].offsetWidth+parseFloat(getComputedStyle(r).columnGap||10);const i=Math.max(0,Math.min(bs.length-1,Math.round(r.scrollLeft/s)));if(i==k)return;k=i;c.replaceChildren(...bs[i].querySelector('span').cloneNode(true).childNodes)};
+ r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>{k=-1;upd()});upd()}
 start();
 
 // Casting, playing by itself, and sound
