@@ -17,7 +17,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const n=inp.value.trim();if(n
 {const cn=$('#cn'),sn=document.querySelectorAll('.cred .sn');if(cn&&sn.length){const fit=()=>{cn.style.fontSize='';let z=parseFloat(getComputedStyle(cn).fontSize);while(cn.scrollWidth>cn.clientWidth+1&&z>28){z-=3;cn.style.fontSize=z+'px'}};addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
  const set=()=>{fit();const n=cn.textContent.trim();let h=7;for(const c of n.toLowerCase())h=(h*31+c.codePointAt(0))>>>0;const t='UV '+(window.noteOf?noteOf(n=='You'?'':n).no:'000')+' 2027';for(const e of sn)e.textContent=t};set();new MutationObserver(set).observe(cn,{childList:true,characterData:true,subtree:true})}}
 // Once the film is over, the two buttons up top come back
-{const f=$('.film');if(f&&'IntersectionObserver'in window)new IntersectionObserver(([e])=>document.body.classList.toggle('pg',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'0px 0px -40% 0px'}).observe(f)}
+{const f=$('.film');if(f&&'IntersectionObserver'in window)new IntersectionObserver(([e])=>document.body.classList.toggle('pg',!e.isIntersecting&&e.boundingClientRect.top<0),{rootMargin:'-60px 0px -40% 0px'}).observe(f)}
 // Phones: one caption line under each reel, for the photo that is in view
 for(const r of document.querySelectorAll('.reel')){const c=r.nextElementSibling,bs=[...r.children];if(!c||!c.classList.contains('rc'))continue;let k=-1;
  const upd=()=>{const s=bs[0].offsetWidth+parseFloat(getComputedStyle(r).columnGap||10);const i=Math.max(0,Math.min(bs.length-1,Math.round(r.scrollLeft/s)));if(i==k)return;k=i;c.replaceChildren(...bs[i].querySelector('span').cloneNode(true).childNodes)};
@@ -36,23 +36,15 @@ start();
  $('#ply').onclick=()=>set(!on);if(calm)$('#ply').hidden=true;
  f.addEventListener('submit',e=>{e.preventDefault();inp.blur();put(inp.value);setTimeout(()=>{measure();if(calm)scrollTo(0,film.offsetTop+unit*1.4);else set(true)},120)});
  $('#recast').onclick=()=>{put('');inp.value='';scrollTo({top:film.offsetTop,behavior:'instant'});setTimeout(()=>inp.focus({preventScroll:true}),60)};
- // the music starts muffled, as if you were still outside, and opens up with the gate
- let ac,gain,lp,src,raw,busy=0,play=false,said=false;const sb=$('#snd'),AC=window.AudioContext||window.webkitAudioContext;
- const get=()=>raw||(raw=fetch('snd/music.wav').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{raw=null;throw e}));
- // an iPhone on silent mutes Web Audio, but not a page that is playing media: this file is two seconds of nothing, on repeat
- const quiet=new Audio('snd/quiet.mp3');quiet.loop=true;quiet.preload='auto';
- const mark=()=>sb.setAttribute('aria-pressed',play);
- const tune=()=>{if(!ac||!src)return;const a=sm(10.12,10.8,u),z=sm(16.2,17.4,u),out=film.getBoundingClientRect().bottom<innerHeight*.2,T=ac.currentTime;if(play&&out){if(++away==14){quiet.pause();ac.suspend()}}else if(away){const w=away>=14;away=0;if(play&&w)wake()}lp.frequency.setTargetAtTime(out?1100:mx(1300*Math.pow(14,a),2600,z),T,.12);gain.gain.setTargetAtTime(!play||out?0:mx(mx(1.7,.9,a),.6,z),T,.12)};
- let away=0;const wake=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const p=quiet.play();p&&p.catch(()=>{});if(ac.state!='running'){const r=ac.resume();r&&r.catch(()=>{})}};
- const load=async()=>{if(src||busy)return;busy=1;try{const d=(await get()).slice(0),buf=await new Promise((r,x)=>{const p=ac.decodeAudioData(d,r,x);p&&p.catch&&p.catch(x)});gain=ac.createGain();gain.gain.value=0;lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1300;src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.connect(lp);lp.connect(gain);gain.connect(ac.destination);src.start(0);setInterval(tune,120);tune()}catch(e){play=false;mark();quiet.pause();console.log('no sound',e&&e.message)}busy=0};
- const sound=v=>{play=v&&!!AC;mark();if(!play){quiet.pause();tune();return}if(!ac){ac=new AC();const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}wake();load();tune()};
- if(!AC)sb.hidden=true;sb.onclick=()=>{said=true;sound(!play)};
- // Step inside is a tap too, so the music may start there, unless you switched it off yourself
- f.addEventListener('submit',()=>{if(!play&&!said)sound(true)});
- // a call, a locked screen or another app can stop it: the next tap brings it back
- for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if(play&&ac&&!away&&(ac.state!='running'||quiet.paused))wake()},{passive:true});
- document.addEventListener('visibilitychange',()=>{if(!ac||!play)return;if(document.hidden){quiet.pause();ac.suspend()}else if(!away)wake()});
- const idle0=setInterval(()=>{if(B.classList.contains('up')&&u>.05){clearInterval(idle0);get().catch(()=>{})}},500);inp.addEventListener('focus',()=>get().catch(()=>{}));window.snd=()=>({play,state:ac&&ac.state,ac,gain,src,quiet})}
+ // the music is always on. Phones only allow sound after a tap, so every tap tries until it plays
+ const sb=$('#snd'),au=new Audio('snd/track.mp3');au.loop=true;au.preload='auto';au.volume=.75;B.append(sb);let mute=false;try{mute=sessionStorage.getItem('mute')=='1'}catch(e){}
+ const mark=()=>{sb.setAttribute('aria-pressed',!mute);sb.setAttribute('aria-label',mute?'Music off':'Music on')};mark();
+ const start=()=>{if(mute||document.hidden||!au.paused)return;const p=au.play();p&&p.catch(()=>{})};
+ sb.onclick=e=>{e.stopPropagation();if(!mute&&au.paused)return start();mute=!mute;try{sessionStorage.setItem('mute',mute?'1':'0')}catch(e){}mark();mute?au.pause():start()};
+ for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,x=>{if(!(x.target.closest&&x.target.closest('#snd')))start()},{passive:true,capture:true});
+ document.addEventListener('visibilitychange',()=>document.hidden?au.pause():start());f.addEventListener('submit',start);start();
+ if('mediaSession'in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:'Uluwatu Vice',artist:'Ether Disco by Kevin MacLeod'})}catch(e){}
+ window.snd=()=>({mute,au})}
 
 {const i=$('#who'),z=()=>i.style.fontSize=i.value.length>12?Math.max(20,36*12.5/i.value.length)+'px':'';i.addEventListener('input',z);setInterval(z,400);let k;i.addEventListener('input',()=>{clearTimeout(k);k=setTimeout(()=>{window.typed&&typed(i.value)},140)})}
 // how fast the film plays by itself: quick on the way, slow when somebody talks
