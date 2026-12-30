@@ -1,0 +1,21 @@
+File: disco-lounge.mp3
+Artist: Kevin MacLeod
+Title: Disco Lounge
+Page: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100602
+Licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+Licence address: https://creativecommons.org/licenses/by/4.0/
+Credit line:
+"Disco Lounge" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+File: ether-disco.mp3
+Artist: Kevin MacLeod
+Title: Ether Disco
+Page: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100237
+Licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+Licence address: https://creativecommons.org/licenses/by/4.0/
+Credit line:
+"Ether Disco" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
