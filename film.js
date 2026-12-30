@@ -196,7 +196,7 @@ function noteBack(x,d){const K=d.dk;x.save();x.scale(NK,NK);x.clearRect(0,0,NW,N
  flour(x,c,762,520,INKC);nText(x,'IF CAUGHT',c,824,32,JOS,K,6.4);nText(x,d.caught,c,924,nFit(x,d.caught,DAF,1200,112),DAF,PKC);x.restore()}
 
 // One take. The Vice Note in your hand, into its window, the ride, the gate, the floor, the pool, the sunrise, and back out into the note.
-const FILM={len:20,seg:[[0, 0.98, 0.9, 2.4], [0.98, 1.52, 0.7, 2.4], [1.52, 2.7, 0.8, 1.9], [2.7, 3.75, 1.1, 4.2], [3.75, 4.27, 0.5, 1.4], [4.27, 4.66, 1, 4.7], [4.66, 4.7, 0.1, 0.3], [4.7, 5.1, 0.6, 2], [5.1, 5.14, 0.1, 0.3], [5.14, 5.58, 0.8, 3], [5.58, 5.68, 0.35, 0.8], [5.68, 6.12, 1, 3.7], [6.12, 6.92, 0.4, 1.1], [6.92, 6.98, 0.3, 0.7], [6.98, 7.42, 1, 3.7], [7.42, 8.72, 1, 3.2], [8.72, 8.94, 0.55, 1.5], [8.94, 8.97, 0.1, 0.3], [8.97, 9.26, 0.55, 1.5], [9.26, 9.29, 0.1, 0.3], [9.29, 9.6, 1.15, 3], [9.6, 9.68, 0.42, 1.1], [9.68, 10.12, 1.1, 4.2], [10.12, 10.95, 0.75, 2.6], [10.95, 11.5, 0.8, 3.3], [11.5, 11.78, 0.3, 1], [11.78, 12.22, 1, 4.1], [12.22, 12.27, 0.1, 0.3], [12.27, 12.68, 0.9, 3.9], [12.68, 12.8, 0.35, 0.8], [12.8, 13.36, 1, 3.6], [13.36, 15.2, 1.3, 3.4], [15.2, 15.28, 0.35, 0.9], [15.28, 15.72, 1.1, 4.3], [15.72, 15.76, 0.1, 0.3], [15.76, 16.12, 0.75, 2.6], [16.12, 16.88, 0.65, 2], [16.88, 17.32, 0.6, 2], [17.32, 17.38, 0.1, 0.3], [17.38, 17.88, 0.65, 2.2], [17.88, 20, 1.9, 6]],cover:.42,first:[],then:[['crowd','rear','rearb','rearc','palm','grill'],['m09','m07','m11','h09','h07','h11'],['m10','m12','m08','house','dance','speaker','h10','h12','h12b','h12c','h08'],['drink','float','sofab']]};
+const FILM={len:12.1,seg:[[0, 0.98, 0.9, 2.2], [0.98, 1.52, 0.7, 2.3], [1.52, 2.6, 0.8, 1.7], [2.6, 3.2, 0.7, 2], [3.2, 3.78, 1.1, 3.8], [3.78, 3.95, 0.2, 0.6], [3.95, 4.25, 0, 0], [4.25, 4.35, 0.1, 0.3], [4.35, 5.35, 1.0, 3.3], [5.35, 8.6, 0, 0], [8.6, 8.72, 0.12, 0.4], [8.72, 8.94, 0.55, 1.4], [8.94, 8.97, 0.1, 0.3], [8.97, 9.26, 0.55, 1.4], [9.26, 9.29, 0.1, 0.3], [9.29, 9.6, 1.1, 2.9], [9.6, 10.2, 0.35, 1.1], [10.2, 10.98, 0.45, 1.9], [10.98, 11.45, 0.9, 3.3], [11.45, 11.5, 0.08, 0.25], [11.5, 12.1, 1.0, 3.2]],cuts:[4.4, 5.5],cover:.42,first:[],then:[['crowd','rear','rearb','rearc','palm','grill'],['m09','m07','m11','h09','h07','h11'],['m10','m12','m08','house','dance','speaker','h10','h12','h12b','h12c','h08'],['drink','float','sofab']]};
 const V='img/villa/';let D=null,ID=0,NP=null,G=null,mx0=0,my0=0,px=0,py=0,snapAt=0,wT=0;
 // poses of a flamingo sheet: yaw .15 .55 .8 1.05 1.3 1.57 | glasses down in 3 steps, wink | from behind 4.71 ... 2.2
 const FR=[.15,.55,.8,1.05,1.3,1.57],BK=[4.71,4.2,3.7,3.2,2.7,2.2];
@@ -211,7 +211,8 @@ const two=(x,N,y,z,f,w)=>{const p=N.split(' ');if(N.length<12||p.length<2)return
 FILM.setName=n=>{const e=E;if(!e||!G)return;D=noteOf(n);const S=n||'You',N=(n||'YOU').toUpperCase(),F=f=>(f.force=1,f);if(ID!=D.id){ID=D.id;E.load(LEAD()).then(()=>{snapAt=1})}snapAt=1;
  const L=[];for(const w of N.split(' '))if(L.length&&(L.at(-1)+' '+w).length<=8)L[L.length-1]+=' '+w;else L.push(w);const lg=Math.max(...L.map(l=>l.length));NP=G.text(L.join('\n'),lg>6?80:66,lg>4?'"Josefin Sans"':'Limelight');NP.rows=L.length;
  e.canvas('nB',NW*NK|0,NH*NK|0,F(x=>noteBack(x,D)));e.canvas('nK',NW*NK/2|0,NH*NK/2|0,F(x=>noteFoil(x,D)));e.canvas('nF',NW*NK|0,NH*NK|0,F(x=>noteFront(x,D)));
- board(e,'bd1',F({draw(x){small(x,'NOW SHOWING',190,'#ffc98a',60);two(x,N,450,250,'face');small(x,'One night only',600,CREAM,64)}}));
+ 
+ board(e,'bd4',F({draw(x){small(x,'NOW SHOWING',190,'#ffc98a',60);two(x,N,450,250,'face');small(x,'One night only',600,CREAM,64)}}));
  board(e,'bd3',F({draw(x){small(x,'KEEP GOING,',190,CREAM,60);two(x,N,440,240,'aq',980);small(x,'they won’t start without you',610,'#ffc98a',60)}}));
  e.canvas('name',1400,460,F((x,w,h)=>{x.clearRect(0,0,w,h);const z=fit(x,S,'"Mr Dafoe"',300,w*.84);x.font=z+'px "Mr Dafoe"';x.textAlign='center';x.lineJoin='round';const y=h/2+z*.28;x.shadowColor='#f02f68';for(const b of[60,34,16]){x.shadowBlur=b;x.lineWidth=z*.085;x.strokeStyle='#f02f68';x.strokeText(S,w/2,y)}x.shadowBlur=0;x.lineWidth=z*.075;x.strokeStyle='#ff7fa6';x.strokeText(S,w/2,y);x.fillStyle='#fffaf0';x.fillText(S,w/2,y)}));
  e.canvas('tag',900,300,F((x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle=INKC;x.beginPath();x.roundRect(6,6,w-12,h-12,40);x.fill();x.fillStyle=CREAM;x.beginPath();x.roundRect(20,20,w-40,h-40,30);x.fill();const z=fit(x,S,'"Mr Dafoe"',190,w*.80);x.font=z+'px "Mr Dafoe"';x.textAlign='center';x.fillStyle=HOTC;x.fillText(S,w/2,h/2+z*.27)}));
@@ -220,8 +221,10 @@ FILM.setName=n=>{const e=E;if(!e||!G)return;D=noteOf(n);const S=n||'You',N=(n||'
   x.textAlign='center';x.fillStyle=INKC;x.font='110px Limelight';x.fillText('The list',w/2,270);x.fillRect(80,310,w-160,7);const Y=[420,0,760,870,980,1090,1200],W=[520,0,430,610,380,560,470];Y.forEach((y,i)=>{if(!y)return;x.fillStyle=INKC;x.beginPath();x.roundRect(190,y-52,W[i],62,8);x.fill();x.strokeStyle='#08767c';x.lineWidth=13;x.lineCap='round';x.beginPath();x.moveTo(92,y-28);x.lineTo(116,y-2);x.lineTo(156,y-56);x.stroke()});
   const z=fit(x,S,'"Mr Dafoe"',230,w*.70);x.font=z+'px "Mr Dafoe"';x.fillStyle=HOTC;x.save();x.translate(w/2,590);x.rotate(-.05);x.fillText(S,0,z*.24);x.strokeStyle=HOTC;x.lineWidth=11;x.lineCap='round';x.beginPath();x.ellipse(0,0,Math.min(430,x.measureText(S).width/2+70),z*.42+30,-.02,.3,TAU+.05);x.stroke();x.restore()}))};
 FILM.init=E=>{for(const [n,t,f,z] of [['t-u','ULUWATU','aq'],['t-v','VICE','face'],['t-m','MAFIA','face'],['t-f','FLAMINGO','aq']])E.canvas(n,1400,n=='t-u'||n=='t-f'?420:620,(x,w,h)=>bigText(x,t,w/2-8,h*.80,fit(x,t,'Limelight',620,w*.90),f));roadArt(E);G=Mirrors(E,false,1500);
- board(E,'bd2',{bg:['#ff8a6b','#f02f68'],ln:'rgba(14,26,43,.20)',draw(x){big(x,'CUBAN BBQ',285,230,'aq');small(x,'Follow the smell',392,CREAM,72)}});
- for(const [n,t] of [['st1','The'],['st2','presents'],['st3','in']])E.canvas(n,1200,260,(x,w,h)=>scriptText(x,t,w/2,h*.68,fit(x,t,'"Mr Dafoe"',190,w*.9),8,HOTC));
+ board(E,'bd2',{bg:['#ff8a6b','#f02f68'],ln:'rgba(14,26,43,.20)',draw(x){big(x,'CUBAN BBQ',285,230,'aq');small(x,'It’s on us',392,CREAM,72)}});
+ board(E,'bd0',{draw(x){}});board(E,'bd1',{draw(x){small(x,'NEW YEAR’S EVE AT',190,'#ffc98a',60);big(x,'EL KABRON',430,230,'face');small(x,'The countdown to 2027',600,CREAM,60)}});
+ for(const [n,t] of [['st2','has everything but']])E.canvas(n,1200,260,(x,w,h)=>scriptText(x,t,w/2,h*.68,fit(x,t,'"Mr Dafoe"',190,w*.9),8,HOTC));
+['BUSES','DINNER','DRINKS','DJ','POOLS','SUNRISE'].forEach((t,i)=>E.canvas('w'+i,900,240,(x,w,h)=>bigText(x,t,w/2-5,h*.76,fit(x,t,'Limelight',190,w*.92),i%4==0||i%4==3?'aq':'face')));
 // one door: flat colour, gold frame, half a sun
  E.canvas('door',900,1720,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0f4a5c');g.addColorStop(1,'#0a2f45');x.fillStyle=INKC;x.fillRect(0,0,w,h);x.fillStyle='#ffc98a';x.fillRect(14,14,w-28,h-28);x.fillStyle=INKC;x.fillRect(44,44,w-88,h-88);x.fillStyle=g;x.fillRect(54,54,w-108,h-108);x.save();x.beginPath();x.rect(54,54,w-108,h-108);x.clip();for(const [r,c] of[[560,'#ffc98a'],[528,'#c93066'],[300,'#ffc98a'],[272,'#0a2f45']]){x.fillStyle=c;x.beginPath();x.arc(w-54,h-54,r,0,TAU);x.fill()}x.restore();x.fillStyle='#ffc98a';x.beginPath();x.roundRect(w-150,720,34,300,17);x.fill()});
  E.canvas('gold',64,64,x=>{const g=x.createLinearGradient(0,0,64,64);g.addColorStop(0,'#fffaf0');g.addColorStop(.55,'#ffd38a');g.addColorStop(1,'#ff9a7c');x.fillStyle=g;x.fillRect(0,0,64,64)});
@@ -232,13 +235,32 @@ FILM.init=E=>{for(const [n,t,f,z] of [['t-u','ULUWATU','aq'],['t-v','VICE','face
  E.canvas('stamp',560,560,(x,w,h)=>{x.translate(w/2,h/2);x.strokeStyle=x.fillStyle='#d81f55';x.lineWidth=16;x.beginPath();x.arc(0,0,250,0,TAU);x.stroke();x.lineWidth=6;x.beginPath();x.arc(0,0,166,0,TAU);x.stroke();const arc=(t,r,s,a0)=>{x.font='700 48px "Josefin Sans"';x.textAlign='center';[...t].forEach((c,i)=>{x.save();x.rotate(a0+(i-(t.length-1)/2)*s);x.fillText(c,0,-r);x.restore()})};arc('THE FLAMINGO MAFIA',190,.166,0);x.save();x.rotate(Math.PI);arc('ULUWATU VICE',190,.17,0);x.restore();nText(x,'You’re',0,-4,120,DAF,'#d81f55');nText(x,'in',0,92,120,DAF,'#d81f55')});
  FILM.setName(window.STAR||'')};
 // the six hosts, each caught in the act: the world turns to banknote, they stay in colour
-const FZ=[{a:5.62,b:6.12,h:'h09',i:'#24408f',p:'#ffe9c4',f:1},{a:6.92,b:7.42,h:'h07',i:'#6a2fb8',p:'#ffd9ea'},{a:9.62,b:10.12,h:'h11',i:'#a31c2c',p:'#ffe3a8'},{a:11.72,b:12.22,h:'h10',i:'#0b7c84',p:'#ffe2ea'},{a:12.72,b:13.36,h:'h12',i:'#a81f5a',p:'#d9fbf2'},{a:15.22,b:15.72,h:'h08',i:'#b3421e',p:'#fff0c2'}];
+const FZ=[],MF={a:99,b:99};
 FILM.draw=(E,u,t,dt)=>{px+=(mx0-px)*.07;py+=(my0-py)*.07;E.cam={x:0,y:0,z:0,r:0,f:1.6,lx:0,ly:0};
  if(!D||!E.ready('nF'))return;
  if(snapAt&&E.ready(LEAD())){snapAt=0;snap(E,t);E.begin(t)}
+ if(u>3.95&&u<3.96)return busScene(E,cl((u-3.9502)/.0096,0,1),t),dip(E);if(u>=3.96&&u<=3.975)return kabron(E,cl((u-3.96)/.015,0,1),t),dip(E);
  if(u<2.02||u>17.9)noteScene(E,u,t);else world(E,u,t);
- if(u>2&&u<4.5)opening(E,u,t);
- const z=FZ.find(k=>u>k.a&&u<k.b);if(z)freeze(E,z,u,t)};
+ if(u>2&&u<3.95)opening(E,u,t);dip(E);
+ const z=FZ.findIndex(k=>u>=k.a&&u<k.b);if(z>=0){if(z&&u<FZ[z].a+.04)freeze(E,FZ[z-1],u,t,1);freeze(E,FZ[z],u,t)}};
+// a cut in the film: the picture dips into the dark and comes back somewhere else
+function dip(E){if(window.STILL)return;let d=9;for(const c of FILM.cuts)d=Math.min(d,Math.abs(s-c));const a=1-sm(.015,.15,d);if(a>0){E.mo=[0,0,0,0];E.fl=[0,0,0];E.fill(.035,.055,.12,a)}}
+const flatCam=E=>{E.cam={x:0,y:0,z:0,r:0,f:1.6,lx:0,ly:0};E.mo=[0,0,0,0];E.fl=[0,0,0]};
+// two buses along the coast, with the guests in the windows
+function busScene(E,k,t){flatCam(E);const W=E.hw,go=calm?0:t;const Y=.20;E.sky({hor:-.12+Y*.5,moon:[.12*W/.5,.20,.34],beam:.9,dawn:.12});
+ E.canvas('lane',1600,420,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3a2468');g.addColorStop(1,'#1c1740');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle=INKC;x.fillRect(0,0,w,8);x.fillStyle='#fff0dc';x.fillRect(0,8,w,6)});E.canvas('dash',1600,24,(x,w,h)=>{x.fillStyle='#ffc98a';for(let i=0;i<4;i++)x.fillRect(i*400+60,0,230,h)});
+ const P=(z,y,w,sp,n)=>{for(let i=-n;i<=n;i++){let q=((i*1.35-go*sp)%(1.35*(2*n+1)));if(q<-1.35*(n+.5))q+=1.35*(2*n+1);E.q('palm',q,y,z,w,{b:1,flip:i%2,tint:PALM})}};
+ P(3.2,-.62+Y*1.6,1.5,.30,2);E.q('lane',0,-1.73+Y,1.7,7,{h:2.7});for(let i=-2;i<4;i++)E.q('dash',i*2.0-(go*1.1)%2.0,-.60+Y,1.69,2.0);
+ const X=(a,b)=>mx(a,0,1-Math.pow(1-sm(0,.34,k),2))+.10*k+b*Math.pow(sm(.78,1,k),2),B=(x,y,z,w,q)=>{const j=calm?0:Math.sin(go*13+q)*.004;E.q('bus',x,y+j,z,w,{b:1,r:j*.6})};
+ const w=Math.min(1.12,W*2.1);B(X(-2.6,2.6)-w*.62,-.335+Y,1.68,w*.86,2);B(X(-1.9,2.8)+w*.02,-.535+Y,1.6,w,0)}
+// the cliff club, and everybody watching the last sun of the year
+function kabron(E,k,t){flatCam(E);const W=E.hw,w0=Math.min(1,W/.5);E.sky({hor:-.16,moon:[-.10*w0,mx(.10,.0,k),.46],beam:1.1,dawn:.2,sea:t*.02});
+ E.canvas('cliff',1500,1100,(x,w,h)=>{const pt=[[1500,250],[1130,250],[1080,262],[520,270],[470,300],[500,360],[455,430],[500,520],[440,610],[480,700],[400,800],[430,900],[330,1000],[300,1100],[1500,1100]];x.beginPath();pt.forEach((p,i)=>x[i?'lineTo':'moveTo'](...p));x.closePath();const g=x.createLinearGradient(0,250,0,1100);g.addColorStop(0,'#5a2a6e');g.addColorStop(1,'#1b1a48');x.fillStyle=g;x.fill();x.save();x.clip();x.strokeStyle='rgba(255,170,130,.35)';x.lineWidth=4;for(let i=0;i<40;i++){x.beginPath();for(let j=0;j<=12;j++){const X=360+i*32+Math.sin(j*1.3+i)*16-j*9;x[j?'lineTo':'moveTo'](X,290+j*70)}x.stroke()}x.restore();x.lineWidth=14;x.strokeStyle=INKC;x.stroke();
+  x.fillStyle='#ffc98a';x.fillRect(500,240,1000,16);x.fillStyle=INKC;x.fillRect(500,256,1000,8);for(let i=0;i<11;i++)x.fillRect(520+i*92,196,8,50);x.fillRect(510,190,990,8);
+  const um=(X,c)=>{x.fillStyle=INKC;x.fillRect(X-4,96,8,146);x.beginPath();x.moveTo(X-92,120);x.quadraticCurveTo(X,20,X+92,120);x.closePath();x.fillStyle=c;x.fill();x.lineWidth=8;x.strokeStyle=INKC;x.stroke();x.fillStyle='#fff0dc';x.beginPath();x.moveTo(X-32,120);x.quadraticCurveTo(X,24,X+32,120);x.fill()};um(640,'#f02f68');um(870,'#16b5b8');um(1100,'#f02f68');um(1330,'#16b5b8')});
+ E.canvas('sunset',600,600,(x,w)=>{const g=x.createLinearGradient(0,60,0,540);g.addColorStop(0,'#fff0c4');g.addColorStop(.6,'#ffb36b');g.addColorStop(1,'#ff6f7d');x.beginPath();x.arc(300,300,270,0,TAU);x.fillStyle=g;x.fill();x.globalCompositeOperation='destination-out';[330,382,430,474,512].forEach((y,i)=>x.fillRect(0,y,600,8+i*4))});
+ E.q('sunset',-.12*w0,mx(.18,.06,k),2.6,.80);{const hw=W*2.3/1.6,cw=2.3;E.q('cliff',Math.max(.55,hw-cw*.36),-.62,2.3,cw)}const bw=Math.min(.86,W*1.62);E.q('bd1',0,.50,1.75,bw,{r:calm?0:Math.sin(t*.9)*.006});E.q('bulbs',0,.50,1.74,bw,{r:calm?0:Math.sin(t*.9)*.006,flip:Math.floor(t*2.4)%2});
+ const b=i=>calm?0:Math.sin(t*1.7+i*2)*.03,y=-.92+(1-sm(0,.25,k))*-.35;bird(E,'c021',-.31*w0,y+.05,1.72,.52,{back:1,yaw:4.71+b(1)*3,r:b(1)*.5});bird(E,'c045',.33*w0,y+.03,1.72,.52,{back:1,yaw:4.71-b(2)*3,r:b(2)*.5});bird(E,LEAD(),0,y-.03,1.6,.56,{back:1,yaw:4.71+.5*Math.sin(t*.6),r:b(0)*.5})}
 // ---------- the portrait on the note
 function portrait(E,t,o={}){const k=o.k??1,b=calm?0:Math.sin(t*2.4)*.006;const P=E.mo;
  E.ink(k,mixH(PKC,'#fff8ec',.42),'#fff8ec');E.sky({hor:-.62,moon:[.03,.10,.52],beam:.9,dawn:.0});
@@ -251,8 +273,10 @@ const win=(x,y,w,r)=>{const a=.2660*w,b=.0278*w*.5785,c=Math.cos(r),s=Math.sin(r
 function rain(E,t,a,m=1){if(a<=0)return;const n=6;for(let i=0;i<n;i++){const q=(i*.381966)%1,sp=.028+.03*((i*.73)%1),k=(q+t*sp*(calm?0:1))%1,z=2.3+2.6*((i*.618)%1),W=(E.hw+.35)*z/1.6;if(i%2&&m<1)continue;
   E.note('nF','nB','nK',(((i*.7548)%1)*2-1)*W+.10*Math.sin(t*.7+i),(1.35-2.7*k)*(E.hh+.1)*z/1.6,z,.62,{r:i*1.3+t*.11*(i%2?1:-1),rx:t*(.35+.2*((i*.37)%1))+i,ry:Math.sin(t*.5+i*2)*.8,bd:[.10*Math.sin(t*.8+i),.03,.05],ph:i,dim:.30+.5*(z-2.3)/2.6,a})}}
 function table(E,t){E.full('flat',{col:[.040,.060,.125,1]});E.spots({ce:[.12,E.hh*.9],al:.10})}
+// the free space between the button on top and the words below: the note sits in the middle of it
+let rm=null,rmAt=0;function room(E){const n=performance.now();if(!rm||n-rmAt>250){rmAt=n;const S=stage.getBoundingClientRect(),h=document.querySelector('.cov .foot>:not(.vh)').getBoundingClientRect().top-S.top-16,a=66,H=S.height;rm=[E.hh*(1-(a+h)/H),2*E.hh*(h-a)/H]}return rm}
 function noteScene(E,u,t){const S=(E.hw*2.5+E.hh*.6)/.1435,ox0=E.ox;let w,x,y,r,rx=0,ry=0,cur,live=true;
- if(u<3){const K=sm(.12,.80,u),K2=sm(1.0,1.5,u),k3=sm(1.55,2.02,u);const w0=E.wide>1.35?Math.min(1.3,E.hw*.86):.95,cy=E.hh*(E.wide>1.35?.0:.24);const lw=Math.exp(mx(mx(Math.log(w0),Math.log(Math.min(2.45,E.hw*4.9+.0)),K),Math.log(3.1),K2*.55)+k3*k3*(Math.log(S)-Math.log(2.8)));w=lw;r=-.13*(1-K)+(calm?0:.012*Math.sin(t*.9)*(1-K));
+ if(u<3){const K=sm(.12,.80,u),K2=sm(1.0,1.5,u),k3=sm(1.55,2.02,u);const FR0=room(E),w0=E.wide>1.52?Math.min(1.3,E.hw*.86):Math.min(E.hw*1.66,FR0[1]*1.42),cy=E.wide>1.52?0:FR0[0];const lw=Math.exp(mx(mx(Math.log(w0),Math.log(Math.min(2.45,E.hw*4.9+.0)),K),Math.log(3.1),K2*.55)+k3*k3*(Math.log(S)-Math.log(2.8)));w=lw;r=-.13*(1-K)+(calm?0:.012*Math.sin(t*.9)*(1-K));
   const [ax,ay]=win(0,cy,w0,-.13),tx=mx(ax,0,K),ty=mx(ay,.10,K)+(calm?0:.012*Math.sin(t*1.3)*(1-K));const o=win(0,0,w,r);x=tx-o[0];y=ty-o[1];const h=1-sm(.15,.7,u);rx=(-.16+py*.35+(calm?0:.07*Math.sin(t*.8)))*h;ry=(px*.5+(calm?0:.16*Math.sin(t*.6)))*h;cur=[.05*h+.02*(1-k3),.012*h,.03*h];
   table(E,t);rain(E,t,1-sm(.5,.95,u));const oc=[tx,ty],Ho=.1875*w,s=Math.min(1,Ho/.62);
   // turns its head, looks at you, glasses down, a wink, glasses up
@@ -260,9 +284,9 @@ function noteScene(E,u,t){const S=(E.hw*2.5+E.hh*.6)/.1435,ox0=E.ox;let w,x,y,r,
   const N={r,rx,ry,bd:cur};E.window(()=>E.note('nF','nB','nK',x,y,1.6,w,{...N,hole:2}),()=>{E.view={x:oc[0],y:oc[1]-.10*s,s};portrait(E,t,{pose,yaw});E.view={x:0,y:0,s:1}});
   E.note('nF','nB','nK',x,y,1.6,w,{...N,hole:1});return}
  // the way back: the morning becomes the picture on your note, then the note turns over
- const K=sm(17.9,18.75,u),f=sm(18.85,19.5,u);w=Math.exp(mx(Math.log(S*.9),Math.log(.95),K));const rr=.05;r=mx(0,rr,sm(18.2,18.8,u))*(1-2*f)+(calm?0:.012*Math.sin(t*.9)*f);if(E.wide>1.35)E.ox=-E.hw*.44*sm(18.6,19.3,u);const cy=E.hh*mx(.34,.03,sm(18.9,19.5,u)),e=win(0,cy,.95,rr),tx=mx(0,e[0],K),ty=mx(.06,e[1],K),o=win(0,0,w,r);x=mx(tx-o[0],0,sm(.0,.5,f));y=mx(ty-o[1],cy,sm(0,.5,f));
+ const K=sm(17.9,18.75,u),f=sm(18.85,19.5,u);w=Math.exp(mx(Math.log(S*.9),Math.log(.95),K));const rr=.05;r=mx(0,rr,sm(18.2,18.8,u))*(1-2*f)+(calm?0:.012*Math.sin(t*.9)*f);if(E.wide>1.52)E.ox=-E.hw*.44*sm(18.6,19.3,u);const cy=E.hh*mx(.34,.03,sm(18.9,19.5,u)),e=win(0,cy,.95,rr),tx=mx(0,e[0],K),ty=mx(.06,e[1],K),o=win(0,0,w,r);x=mx(tx-o[0],0,sm(.0,.5,f));y=mx(ty-o[1],cy,sm(0,.5,f));
  const h=sm(18.5,18.9,u);rx=(-.10+py*.3+(calm?0:.04*Math.sin(t*.8)))*h;ry=Math.PI*f+(px*.4+(calm?0:.07*Math.sin(t*.6)))*h;cur=[.05*h,.012*h+.05*Math.sin(f*Math.PI),.03*h];table(E,t);rain(E,t,sm(18.2,18.9,u));const Ho=.1875*w,s=Math.min(1,Ho/.80),N={r,rx,ry,bd:cur};const z=1.6+Math.sin(f*Math.PI)*.5;family(E,u,t,cy);
- if(f<.5){E.window(()=>E.note('nF','nB','nK',x,y,z,w,{...N,hole:2}),()=>{E.view={x:tx,y:ty+.10*s-.16*(1-sm(0,.45,K)),s};world(E,Math.min(u,18.6),t,1);E.view={x:0,y:0,s:1};E.mo=[0,0,0,0];E.fl=[0,0,0];E.cam={x:0,y:0,z:0,r:0,f:1.6,lx:0,ly:0}})}
+ if(f<.5){E.window(()=>E.note('nF','nB','nK',x,y,z,w,{...N,hole:2}),()=>{E.view={x:tx,y:ty+.10*s-.16*(1-sm(0,.45,K)),s}; world(E,Math.min(u,18.6),t,1);E.view={x:0,y:0,s:1};E.mo=[0,0,0,0];E.fl=[0,0,0];E.cam={x:0,y:0,z:0,r:0,f:1.6,lx:0,ly:0}})}
  E.note('nF','nB','nK',x,y,z,w,{...N,hole:f<.5?1:0});
  const st=sm(19.5,19.62,u);if(st>0){const q=1+(1-st)*1.2;E.q('stamp',.36,cy-.165,1.55,.21*q,{r:-.25,a:st*.92})}}
 // everybody behind your note
@@ -275,19 +299,19 @@ function opening(E,u,t){E.cam={x:0,y:0,z:0,r:0,f:1.6,lx:0,ly:0};const rows=NP.ro
  if(u<2.75){a=G.burst(0,.15,2.4,1.7,t);if(u<2.12)return lead0(E,u,t);b=a;a=G.ball(.03,.10,1.6,.56,t*.05*TAU*.6);k=sm(2.12,2.62,u)*.999;p={swirl:.1}}
  else if(u<3.75){a=G.burst(0,.15,2.4,1.7,t);b=G.points(NP,0,.06,2.2,W,q);k=sm(2.72,3.22,u);p={swirl:.2,A:'gold',pa:0,pb:.92,jb:.4}}
  else{a=G.points(NP,0,.06,2.2,W,q);b=G.burst(0,.9,1.6,3.6,t);k=sm(3.8,4.5,u)*.999;p={swirl:.3,A:'gold',pa:.92,pb:0,ja:.4,jb:1,a:sm(4.5,4.25,u)}}
- G.draw(a,b,k,p);if(u<2.75)lead0(E,u,t);const s1=sm(2.62,2.8,u)*sm(3.95,3.8,u);if(s1){const up=(rows-1)*.17;const P=(n,y,w,d)=>{const s=sm(d,d+.16,u)*sm(3.95,3.8,u);if(s)E.q(n,0,y+(1-s)*.05,2.0,w,{a:s,r:.04})};
-  P('st1',.98+up,.72,2.62);P('t-f',.80+up,1.02,2.66);P('t-m',.565+up,.66,2.72);P('st2',.385+up,.82,2.85);P('st3',-.24-up,.95,3.2);P('t-u',-.45-up,.86,3.26);P('t-v',-.655-up,.50,3.32)}}
+ G.draw(a,b,k,p);if(u<2.75)lead0(E,u,t);const s1=sm(2.62,2.8,u)*sm(3.95,3.8,u);if(s1){const up=(rows-1)*.17;const P=(n,y,w,d,x=0)=>{const s=sm(d,d+.10,u)*sm(3.95,3.8,u);if(s)E.q(n,x,y+(1-s)*.05,2.0,w,{a:s,r:.04})};
+  P('t-u',.86+up,1.06,2.62);P('t-v',.635+up,.66,2.70);P('st2',.385+up,.98,2.85);for(let i=0;i<6;i++)P('w'+i,-.33-up-(i>>1)*.19,.60,3.16+i*.07,i%2?.31:-.31)}}
 // ---------- one long road: z<0 is the ride, 0 the gate, then the floor, the house, the pool, the sofa
 const CZ=[[2,-47],[4.2,-46],[4.72,-37.6],[5.6,-36.6],[6.2,-24.9],[7.42,-23.8],[7.75,-14.9],[8.1,-14.0],[8.62,-4.1],[10.3,-3.5],[10.95,.7],[11.72,3.0],[12.22,3.5],[12.72,5.2],[13.36,5.45],[13.75,7.6],[14.3,11.9],[14.85,14.6],[15.72,15.0],[16.14,15.25],[16.85,20.9],[17.9,21.6],[18.7,21.9]],
  CY=[[2,.62],[8.15,.62],[8.7,1.0],[13.4,.98],[13.95,3.6],[14.25,3.5],[14.75,1.02],[15.8,.98],[16.9,1.02],[18.7,1.02]],CL=[[2,-.25],[4.1,-.25],[4.8,-.22],[8.15,-.22],[8.7,.0],[13.4,.0],[13.95,-.42],[14.3,-.40],[14.8,.0],[16.2,.0],[16.9,-.26],[18.7,-.26]];
 const PALM=[.20,.10,.30,.86];
-const GT=[[-31.2,'bd1'],[-18.4,'bd2'],[-8.6,'bd3']],SOFA=24.6,FLO=[17.0,0];
+const GT=[[-31.2,'bd4'],[-18.4,'bd2'],[-8.6,'bd3']],SOFA=24.6,FLO=[17.0,0];
 let bend=0;
-function world(E,u,t,back){const z0=key(CZ,u),y0=key(CY,u),ly=key(CL,u);const fz=FZ.find(k=>u>k.a&&u<k.b);bend=z0<-14?.0022*Math.sin(z0*.21)*sm(4.3,4.8,u):.0022*Math.sin(z0*.21)*sm(-7,-14,z0);const dawn=sm(16.0,17.4,u),drive=u<8.7;
+function world(E,u,t,back){const z0=key(CZ,u),y0=key(CY,u),ly=key(CL,u);const fz=u>MF.a&&u<MF.b?MF:null;bend=z0<-14?.0022*Math.sin(z0*.21)*sm(4.3,4.8,u):.0022*Math.sin(z0*.21)*sm(-7,-14,z0);const dawn=sm(16.0,17.4,u),drive=u<8.7;
  const bob=calm?0:drive&&u>4.3?Math.sin(t*21)*.0012:0;E.cam={x:calm?0:Math.sin(t*.5)*.012,y:y0+bob,z:z0,r:drive?bend*2.2:0,f:1.6,lx:0,ly};
  if(back){const q=sm(17.95,18.5,u);E.fl=[0,0,0];E.ink(q,mixH(D.dk,INKC,.35),'#fff4e2')}
  else if(u<2.75&&u>=2.0){const r=sm(2.02,2.5,u);E.fl=[.13+E.ox*0,.42,.02+r*r*3.6];E.ink(r<.999?1:0,mixH(PKC,'#fff8ec',.42*sm(2.3,2.05,u)),'#fff4ea')}
- else if(fz){const r=1-sm(fz.a,fz.a+.08,u)*sm(fz.b,fz.b-.07,u);E.fl=[0,-.1,r>0?r*r*3+.001:0];E.ink(1,fz.i,fz.p)}
+ else if(fz){const r=1-sm(fz.a,fz.a+.05,u)*sm(fz.b,fz.b-.05,u);E.fl=[0,-.1,r>0?r*r*3+.001:0];E.ink(1,fz.i,fz.p)}
  const hor=ly,my=key([[2,.10],[2.6,.3],[4.2,.62],[5,.50],[8.2,.52],[8.8,.52],[13.4,.52],[14.2,.42],[14.9,.60],[16,.62],[17.2,.12],[18.7,.06]],u),mr=key([[2,.56],[4.2,.34],[8.2,.36],[8.9,.27],[13.2,.28],[14.9,.30],[16,.32],[17.2,.50],[18.7,.52]],u);
  const sx=-bend*34;E.sky({hor:u<4.2?mx(-.62,hor,sm(2.1,3.2,u)):hor,moon:[sx,my,mr],beam:key([[2,.9],[2.5,1.4],[4,1.0],[18,1.0]],u),dawn,sea:-bend*60});
  if(u>2.62||u<2.12||back){const a=u<4.2?0:u<13.5?sm(10.15,10.6,u):u<15.9?sm(13.95,13.6,u):sm(16.2,16.7,u);if(u<2.12&&!back)E.ball(.03,y0+(.10-ly),z0+1.6,.56,{T:t*.6});else if(a)E.ball(E.cam.x+sx*4/1.6,y0+(my-ly)*4/1.6,z0+4,mr*4/1.6,{T:t*.6,a,tint:[1,.86,.55,.55*dawn]})}
@@ -344,7 +368,7 @@ function house(E,u,t,z0,y0,put,dawn){const cl1=calm?0:1,far=z=>Math.min(1,Math.m
   const sz=SOFA;if(sz-z0<11){const a=far(sz);const e1=sm(16.85,16.95,u)*sm(17.36,17.28,u),e2=sm(17.34,17.44,u)*sm(17.9,17.8,u),me=sm(17.5,17.75,u);
    put(sz,()=>{bird(E,'m10',-.62,.30,sz+.02,.80,{back:1,yaw:4.71-.0,r:.05+sw(1)*.3,a});bird(E,'m12',.62,.30,sz+.02,.84,{back:1,yaw:4.71-e1*1.5,r:-.03+sw(2)*.3,a});bird(E,LEAD(),.0,.32,sz,.84,{back:1,yaw:4.71+e2*1.5-0*me,r:sw(0)*.3,a});E.q('sofab',0,-.06,sz-.05,2.9,{b:1,a})})}}}
 // a freeze frame: the host in full colour in front, everything behind printed in two inks
-function freeze(E,z,u,t){const k=sm(z.a,z.a+.09,u)*sm(z.b,z.b-.07,u);if(k<=0)return;E.mo=[0,0,0,0];E.cam={x:0,y:0,z:0,r:0,f:1.6,lx:0,ly:0};const p=(u-z.a)/(z.b-z.a),H=z.h=='h12',w=1.24+p*.05;let n=z.h;if(H)n=p<.30?'h12':p>.52&&p<.64?'h12c':'h12b';
+function freeze(E,z,u,t,full){const k=full?1:sm(z.a,z.a+(z.a>MF.a?.04:.05),u)*(z.b>MF.b-.01?sm(z.b,z.b-.05,u):1);if(k<=0)return;E.mo=[0,0,0,0];E.cam={x:0,y:0,z:0,r:0,f:1.6,lx:0,ly:0};const p=(u-z.a)/(z.b-z.a),H=z.h=='h12',w=1.24+p*.05;let n=z.h;if(H)n=p<.30?'h12':p>.52&&p<.64?'h12c':'h12b';
  E.canvas('disc'+z.h,600,600,(x,W)=>{x.fillStyle=z.p;x.beginPath();x.arc(W/2,W/2,W/2-4,0,TAU);x.fill()});const h=[1,3,5].map(i=>parseInt(z.i.slice(i,i+2),16)/255);E.full('flat',{col:[...h,k]});
  E.q('disc'+z.h,(z.f?-.06:.06)*k,.24,1.6,.98*(.7+.3*k)+p*.04,{a:k});if(!E.ready(n)){E.load(n);E.mis++;n=E.ready('h12')&&H?'h12':n}
  E.q(n,.0+(z.f?-1:1)*(1-k)*.9,-1.14,1.6,w,{b:1,flip:z.f,r:(1-k)*(z.f?.3:-.3)})}
@@ -353,7 +377,7 @@ if(window.DeviceOrientationEvent&&!DeviceOrientationEvent.requestPermission)addE
 
 // The scroll film: turns the scroll position into u and hands it to FILM.draw, shows the captions, and keeps the page smooth.
 const $=s=>document.querySelector(s),film=$('.film'),stage=$('.stage'),cv=$('#cv'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const caps=[...document.querySelectorAll('.sub,.say,.intro')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,o:-1})),cov=$('.cov');
+const caps=[...document.querySelectorAll('.sub,.say,.intro,.stop')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,o:-1})),cov=$('.cov');
 let top0=1,low=0,touched=performance.now();for(const e of['touchstart','pointerdown','pointermove','keydown'])addEventListener(e,()=>touched=performance.now(),{passive:true});
 let E=null,u=0,goal=0,W=1,H=1,unit=1,dpr=1,seen=-1,last=0,t=1.5,avg=12,slow=0,frame=0,idle=0;
 try{E=Engine(cv);E&&E.check()}catch(e){console.warn(e.message);E=null}
@@ -361,15 +385,15 @@ const MAP=(()=>{const M=[[0,0]];let s=0,p=0;for(const [a,b,w] of FILM.seg||[]){i
 const lin=(x,i,j)=>{let k=1;while(k<MAP.length-1&&MAP[k][i]<x)k++;const a=MAP[k-1],b=MAP[k];return a[j]+(b[j]-a[j])*(b[i]>a[i]?cl((x-a[i])/(b[i]-a[i]),0,1):1)},toU=s=>lin(s,1,0),toS=u=>lin(u,0,1);let s=0;
 const place=()=>cl((scrollY-film.offsetTop)/unit,0,FILM.S);
 function measure(){const w=stage.clientWidth,h=stage.clientHeight;const same=w==W;W=w;H=h;unit=(film.offsetHeight-H)/FILM.S;goal=place();if(!same)u=toU(s=goal);if(E)E.size(W,H,dpr)}
-function words(){for(const c of caps){const i=.06,o0=u<=c.a||u>=c.b?0:Math.min(sm(c.a,c.a+i,u),sm(c.b,c.b-i,u));let o=o0;if(idle>140&&c.o>=0){const w=o>.45?1:0;o=calm?w:c.o+(w-c.o)*.18;if(Math.abs(o-w)<.02)o=w}if(o!=c.o){c.o=o;c.e.style.opacity=o;c.e.style.visibility=o?'visible':'hidden'}}if(cov){const o=sm(FILM.cover||.5,.08,u);cov.style.opacity=o;cov.style.visibility=o?'visible':'hidden'}
- const past=film.getBoundingClientRect().bottom<innerHeight*.6;const B=document.body.classList;B.toggle('pl',u>.5&&!past);B.toggle('quiet',u>.5&&!past&&performance.now()-touched>2600&&u<FILM.len-.6);B.toggle('hint',u>.5&&u<3.3)}
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(60,now-last||16);last=now;goal=place();if(film.getBoundingClientRect().bottom<0||document.hidden){u=toU(s=goal);return}
+function words(){for(const c of caps){const i=Math.min(.06,(c.b-c.a)*.22),o0=u<=c.a||u>=c.b?0:Math.min(sm(c.a,c.a+i,u),sm(c.b,c.b-i,u));let o=o0;if(idle>140&&c.o>=0){const w=o>.45?1:0;o=calm?w:c.o+(w-c.o)*.18;if(Math.abs(o-w)<.02)o=w}if(o!=c.o){c.o=o;c.e.style.opacity=o;c.e.style.visibility=o?'visible':'hidden'}}if(cov){const o=sm(FILM.cover||.5,.08,u);cov.style.opacity=o;cov.style.visibility=o?'visible':'hidden'}
+ const past=film.getBoundingClientRect().bottom<innerHeight*.6;const B=document.body.classList;B.toggle('pl',u>.5&&!past);B.toggle('quiet',u>.5&&!past&&performance.now()-touched>2600&&u<FILM.len-.6);B.toggle('hint',u>.5&&u<2.2)}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(60,now-last||16);last=now;goal=place();if(film.getBoundingClientRect().bottom<0||film.getBoundingClientRect().top>innerHeight*1.2||document.hidden){u=toU(s=goal);return}
  const gap=goal-s,mv=Math.abs(gap)>.0004,lim=(1.7+Math.max(0,Math.abs(gap)-1.6)*3)*dt/1000;s=mv?s+(calm?gap:cl(gap*(1-Math.exp(-dt/95)),-lim,lim)):goal;u=toU(s);idle=mv?0:idle+dt;
  if(calm){if(!mv&&!E?.dirty&&frame>4)return}else t+=dt/1000;frame++;
  // lower the resolution a little on phones that can't keep up, raise it again when they rest
  if(!window.FIX){avg+=(dt-avg)*.06;if(frame>50&&avg>23&&dpr>.9){dpr*=.84;avg=15;low++;E&&E.size(W,H,dpr);frame=1}}
  if(!window.FIX&&idle>900&&avg<18&&dpr<top0*.98&&low<4&&frame>90){dpr=Math.min(top0,dpr*1.19);E&&E.size(W,H,dpr);frame=1}
- if(E){E.dirty=0;E.ox=E.wide>1.35?-E.hw*.44*sm((FILM.cover||.5)+.75,.15,u):0;E.begin(t);FILM.draw(E,u,t,dt/1000)}words()}
+ if(E){E.dirty=0;E.ox=E.wide>1.52?-E.hw*.44*sm((FILM.cover||.5)+.75,.15,u):0;E.begin(t);FILM.draw(E,u,t,dt/1000)}words()}
 async function start(){dpr=window.FIX||Math.min(devicePixelRatio||1,2.5,Math.sqrt(5e6/(stage.clientWidth*stage.clientHeight)));top0=dpr;measure();u=toU(s=goal);if(!E){document.body.classList.add('nogl')}
  try{await Promise.all(['40px Limelight','40px "Mr Dafoe"','700 40px "Josefin Sans"'].map(f=>document.fonts.load(f,'AaÖ’')))}catch(e){}
  if(E){await E.load(FILM.first||[]);FILM.init&&FILM.init(E);document.body.classList.add('up');for(const g of FILM.then||[])E.load(g)}requestAnimationFrame(loop)}

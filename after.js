@@ -35,7 +35,7 @@ start();
  for(const e of['wheel','touchmove','keydown'])addEventListener(e,x=>{if(on&&!(e=='keydown'&&x.target.closest&&x.target.closest('.ctl')))set(false)},{passive:true});addEventListener('click',x=>{if(on&&x.target.closest('a'))set(false)});
  $('#ply').onclick=()=>set(!on);if(calm)$('#ply').hidden=true;
  f.addEventListener('submit',e=>{e.preventDefault();inp.blur();put(inp.value);setTimeout(()=>{measure();if(calm)scrollTo(0,film.offsetTop+unit*1.4);else set(true)},120)});
- $('#recast').onclick=()=>{put('');inp.value='';scrollTo({top:0,behavior:'instant'});setTimeout(()=>inp.focus({preventScroll:true}),60)};
+ $('#recast').onclick=()=>{put('');inp.value='';scrollTo({top:film.offsetTop,behavior:'instant'});setTimeout(()=>inp.focus({preventScroll:true}),60)};
  // the music starts muffled, as if you were still outside, and opens up with the gate
  let ac,gain,lp,src,raw,busy=0,play=false,said=false;const sb=$('#snd'),AC=window.AudioContext||window.webkitAudioContext;
  const get=()=>raw||(raw=fetch('snd/music.wav').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{raw=null;throw e}));
@@ -56,7 +56,7 @@ start();
 
 {const i=$('#who'),z=()=>i.style.fontSize=i.value.length>12?Math.max(20,36*12.5/i.value.length)+'px':'';i.addEventListener('input',z);setInterval(z,400);let k;i.addEventListener('input',()=>{clearTimeout(k);k=setTimeout(()=>{window.typed&&typed(i.value)},140)})}
 // how fast the film plays by itself: quick on the way, slow when somebody talks
-{const free=u=>key([[0,.34],[.9,.23],[1.5,.23],[2.1,.46],[2.9,.30],[3.25,.17],[3.75,.17],[4.1,.40],[4.7,.21],[5.5,.21],[5.7,.17],[6.1,.17],[6.25,.20],[6.9,.20],[7.05,.16],[7.4,.16],[7.6,.34],[8.4,.30],[8.75,.15],[9.6,.15],[9.75,.17],[10.1,.17],[10.35,.32],[10.9,.20],[11.5,.19],[11.8,.16],[12.2,.16],[12.35,.13],[12.7,.13],[12.85,.18],[13.3,.18],[13.7,.50],[14.4,.50],[14.8,.16],[15.2,.16],[15.4,.17],[15.7,.17],[15.82,.13],[16.1,.13],[16.3,.36],[16.8,.26],[16.95,.17],[17.8,.17],[18,.24],[18.8,.42],[19.6,.30],[20,.12]],u);window.paceOf=u=>{const g=FILM.seg.find(g=>u>=g[0]&&u<g[1]);return g?g[2]/g[3]:free(u)}}
+{const free=u=>key([[0,.34],[.9,.23],[1.5,.23],[2.1,.46],[2.9,.30],[3.25,.17],[3.75,.17],[4.1,.40],[4.7,.21],[5.5,.21],[5.7,.17],[6.1,.17],[6.25,.20],[6.9,.20],[7.05,.16],[7.4,.16],[7.6,.34],[8.4,.30],[8.75,.15],[9.6,.15],[9.75,.17],[10.1,.17],[10.35,.32],[10.9,.20],[11.5,.19],[11.8,.16],[12.2,.16],[12.35,.13],[12.7,.13],[12.85,.18],[13.3,.18],[13.7,.50],[14.4,.50],[14.8,.16],[15.2,.16],[15.4,.17],[15.7,.17],[15.82,.13],[16.1,.13],[16.3,.36],[16.8,.26],[16.95,.17],[17.8,.17],[18,.24],[18.8,.42],[19.6,.30],[20,.12]],u);window.paceOf=u=>{const g=FILM.seg.find(g=>g[2]&&u>=g[0]-1e-6&&u<g[1]-1e-6);return g?g[2]/g[3]:free(u)}}
 {const f=$('#fine');setInterval(()=>f.classList.toggle('on',u>19.45),120);
 // your note as a picture for a story
 $('#save').onclick=async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),d=noteOf(window.STAR||''),a=document.createElement('canvas');a.width=NW*NK;a.height=NH*NK;if(!window.STAR)d.name='You';noteFront(a.getContext('2d'),d,FILM.pic);
