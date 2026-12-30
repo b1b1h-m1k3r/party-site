@@ -276,7 +276,7 @@ function table(E,t){E.full('flat',{col:[.040,.060,.125,1]});E.spots({ce:[.12,E.h
 // the free space between the button on top and the words below: the note sits in the middle of it
 let rm=null,rmAt=0;function room(E){const n=performance.now();if(!rm||n-rmAt>250){rmAt=n;const S=stage.getBoundingClientRect(),h=document.querySelector('.cov .foot>:not(.vh)').getBoundingClientRect().top-S.top-16,a=66,H=S.height;rm=[E.hh*(1-(a+h)/H),2*E.hh*(h-a)/H]}return rm}
 function noteScene(E,u,t){const S=(E.hw*2.5+E.hh*.6)/.1435,ox0=E.ox;let w,x,y,r,rx=0,ry=0,cur,live=true;
- if(u<3){const K=sm(.12,.80,u),K2=sm(1.0,1.5,u),k3=sm(1.55,2.02,u);const FR0=room(E),w0=E.wide>1.35?Math.min(1.3,E.hw*.86):Math.min(E.hw*1.66,FR0[1]*1.42),cy=E.wide>1.35?0:FR0[0];const lw=Math.exp(mx(mx(Math.log(w0),Math.log(Math.min(2.45,E.hw*4.9+.0)),K),Math.log(3.1),K2*.55)+k3*k3*(Math.log(S)-Math.log(2.8)));w=lw;r=-.13*(1-K)+(calm?0:.012*Math.sin(t*.9)*(1-K));
+ if(u<3){const K=sm(.12,.80,u),K2=sm(1.0,1.5,u),k3=sm(1.55,2.02,u);const FR0=room(E),w0=E.wide>1.52?Math.min(1.3,E.hw*.86):Math.min(E.hw*1.66,FR0[1]*1.42),cy=E.wide>1.52?0:FR0[0];const lw=Math.exp(mx(mx(Math.log(w0),Math.log(Math.min(2.45,E.hw*4.9+.0)),K),Math.log(3.1),K2*.55)+k3*k3*(Math.log(S)-Math.log(2.8)));w=lw;r=-.13*(1-K)+(calm?0:.012*Math.sin(t*.9)*(1-K));
   const [ax,ay]=win(0,cy,w0,-.13),tx=mx(ax,0,K),ty=mx(ay,.10,K)+(calm?0:.012*Math.sin(t*1.3)*(1-K));const o=win(0,0,w,r);x=tx-o[0];y=ty-o[1];const h=1-sm(.15,.7,u);rx=(-.16+py*.35+(calm?0:.07*Math.sin(t*.8)))*h;ry=(px*.5+(calm?0:.16*Math.sin(t*.6)))*h;cur=[.05*h+.02*(1-k3),.012*h,.03*h];
   table(E,t);rain(E,t,1-sm(.5,.95,u));const oc=[tx,ty],Ho=.1875*w,s=Math.min(1,Ho/.62);
   // turns its head, looks at you, glasses down, a wink, glasses up
@@ -284,7 +284,7 @@ function noteScene(E,u,t){const S=(E.hw*2.5+E.hh*.6)/.1435,ox0=E.ox;let w,x,y,r,
   const N={r,rx,ry,bd:cur};E.window(()=>E.note('nF','nB','nK',x,y,1.6,w,{...N,hole:2}),()=>{E.view={x:oc[0],y:oc[1]-.10*s,s};portrait(E,t,{pose,yaw});E.view={x:0,y:0,s:1}});
   E.note('nF','nB','nK',x,y,1.6,w,{...N,hole:1});return}
  // the way back: the morning becomes the picture on your note, then the note turns over
- const K=sm(17.9,18.75,u),f=sm(18.85,19.5,u);w=Math.exp(mx(Math.log(S*.9),Math.log(.95),K));const rr=.05;r=mx(0,rr,sm(18.2,18.8,u))*(1-2*f)+(calm?0:.012*Math.sin(t*.9)*f);if(E.wide>1.35)E.ox=-E.hw*.44*sm(18.6,19.3,u);const cy=E.hh*mx(.34,.03,sm(18.9,19.5,u)),e=win(0,cy,.95,rr),tx=mx(0,e[0],K),ty=mx(.06,e[1],K),o=win(0,0,w,r);x=mx(tx-o[0],0,sm(.0,.5,f));y=mx(ty-o[1],cy,sm(0,.5,f));
+ const K=sm(17.9,18.75,u),f=sm(18.85,19.5,u);w=Math.exp(mx(Math.log(S*.9),Math.log(.95),K));const rr=.05;r=mx(0,rr,sm(18.2,18.8,u))*(1-2*f)+(calm?0:.012*Math.sin(t*.9)*f);if(E.wide>1.52)E.ox=-E.hw*.44*sm(18.6,19.3,u);const cy=E.hh*mx(.34,.03,sm(18.9,19.5,u)),e=win(0,cy,.95,rr),tx=mx(0,e[0],K),ty=mx(.06,e[1],K),o=win(0,0,w,r);x=mx(tx-o[0],0,sm(.0,.5,f));y=mx(ty-o[1],cy,sm(0,.5,f));
  const h=sm(18.5,18.9,u);rx=(-.10+py*.3+(calm?0:.04*Math.sin(t*.8)))*h;ry=Math.PI*f+(px*.4+(calm?0:.07*Math.sin(t*.6)))*h;cur=[.05*h,.012*h+.05*Math.sin(f*Math.PI),.03*h];table(E,t);rain(E,t,sm(18.2,18.9,u));const Ho=.1875*w,s=Math.min(1,Ho/.80),N={r,rx,ry,bd:cur};const z=1.6+Math.sin(f*Math.PI)*.5;family(E,u,t,cy);
  if(f<.5){E.window(()=>E.note('nF','nB','nK',x,y,z,w,{...N,hole:2}),()=>{E.view={x:tx,y:ty+.10*s-.16*(1-sm(0,.45,K)),s}; world(E,Math.min(u,18.6),t,1);E.view={x:0,y:0,s:1};E.mo=[0,0,0,0];E.fl=[0,0,0];E.cam={x:0,y:0,z:0,r:0,f:1.6,lx:0,ly:0}})}
  E.note('nF','nB','nK',x,y,z,w,{...N,hole:f<.5?1:0});
@@ -393,7 +393,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(60,now-last||16
  // lower the resolution a little on phones that can't keep up, raise it again when they rest
  if(!window.FIX){avg+=(dt-avg)*.06;if(frame>50&&avg>23&&dpr>.9){dpr*=.84;avg=15;low++;E&&E.size(W,H,dpr);frame=1}}
  if(!window.FIX&&idle>900&&avg<18&&dpr<top0*.98&&low<4&&frame>90){dpr=Math.min(top0,dpr*1.19);E&&E.size(W,H,dpr);frame=1}
- if(E){E.dirty=0;E.ox=E.wide>1.35?-E.hw*.44*sm((FILM.cover||.5)+.75,.15,u):0;E.begin(t);FILM.draw(E,u,t,dt/1000)}words()}
+ if(E){E.dirty=0;E.ox=E.wide>1.52?-E.hw*.44*sm((FILM.cover||.5)+.75,.15,u):0;E.begin(t);FILM.draw(E,u,t,dt/1000)}words()}
 async function start(){dpr=window.FIX||Math.min(devicePixelRatio||1,2.5,Math.sqrt(5e6/(stage.clientWidth*stage.clientHeight)));top0=dpr;measure();u=toU(s=goal);if(!E){document.body.classList.add('nogl')}
  try{await Promise.all(['40px Limelight','40px "Mr Dafoe"','700 40px "Josefin Sans"'].map(f=>document.fonts.load(f,'AaÖ’')))}catch(e){}
  if(E){await E.load(FILM.first||[]);FILM.init&&FILM.init(E);document.body.classList.add('up');for(const g of FILM.then||[])E.load(g)}requestAnimationFrame(loop)}
