@@ -273,8 +273,10 @@ const win=(x,y,w,r)=>{const a=.2660*w,b=.0278*w*.5785,c=Math.cos(r),s=Math.sin(r
 function rain(E,t,a,m=1){if(a<=0)return;const n=6;for(let i=0;i<n;i++){const q=(i*.381966)%1,sp=.028+.03*((i*.73)%1),k=(q+t*sp*(calm?0:1))%1,z=2.3+2.6*((i*.618)%1),W=(E.hw+.35)*z/1.6;if(i%2&&m<1)continue;
   E.note('nF','nB','nK',(((i*.7548)%1)*2-1)*W+.10*Math.sin(t*.7+i),(1.35-2.7*k)*(E.hh+.1)*z/1.6,z,.62,{r:i*1.3+t*.11*(i%2?1:-1),rx:t*(.35+.2*((i*.37)%1))+i,ry:Math.sin(t*.5+i*2)*.8,bd:[.10*Math.sin(t*.8+i),.03,.05],ph:i,dim:.30+.5*(z-2.3)/2.6,a})}}
 function table(E,t){E.full('flat',{col:[.040,.060,.125,1]});E.spots({ce:[.12,E.hh*.9],al:.10})}
+// the free space between the button on top and the words below: the note sits in the middle of it
+let rm=null,rmAt=0;function room(E){const n=performance.now();if(!rm||n-rmAt>250){rmAt=n;const S=stage.getBoundingClientRect(),h=document.querySelector('.cov .foot>:not(.vh)').getBoundingClientRect().top-S.top-16,a=66,H=S.height;rm=[E.hh*(1-(a+h)/H),2*E.hh*(h-a)/H]}return rm}
 function noteScene(E,u,t){const S=(E.hw*2.5+E.hh*.6)/.1435,ox0=E.ox;let w,x,y,r,rx=0,ry=0,cur,live=true;
- if(u<3){const K=sm(.12,.80,u),K2=sm(1.0,1.5,u),k3=sm(1.55,2.02,u);const w0=E.wide>1.35?Math.min(1.3,E.hw*.86):.95,cy=E.hh*(E.wide>1.35?.0:.24);const lw=Math.exp(mx(mx(Math.log(w0),Math.log(Math.min(2.45,E.hw*4.9+.0)),K),Math.log(3.1),K2*.55)+k3*k3*(Math.log(S)-Math.log(2.8)));w=lw;r=-.13*(1-K)+(calm?0:.012*Math.sin(t*.9)*(1-K));
+ if(u<3){const K=sm(.12,.80,u),K2=sm(1.0,1.5,u),k3=sm(1.55,2.02,u);const FR0=room(E),w0=E.wide>1.35?Math.min(1.3,E.hw*.86):Math.min(E.hw*1.66,FR0[1]*1.42),cy=E.wide>1.35?0:FR0[0];const lw=Math.exp(mx(mx(Math.log(w0),Math.log(Math.min(2.45,E.hw*4.9+.0)),K),Math.log(3.1),K2*.55)+k3*k3*(Math.log(S)-Math.log(2.8)));w=lw;r=-.13*(1-K)+(calm?0:.012*Math.sin(t*.9)*(1-K));
   const [ax,ay]=win(0,cy,w0,-.13),tx=mx(ax,0,K),ty=mx(ay,.10,K)+(calm?0:.012*Math.sin(t*1.3)*(1-K));const o=win(0,0,w,r);x=tx-o[0];y=ty-o[1];const h=1-sm(.15,.7,u);rx=(-.16+py*.35+(calm?0:.07*Math.sin(t*.8)))*h;ry=(px*.5+(calm?0:.16*Math.sin(t*.6)))*h;cur=[.05*h+.02*(1-k3),.012*h,.03*h];
   table(E,t);rain(E,t,1-sm(.5,.95,u));const oc=[tx,ty],Ho=.1875*w,s=Math.min(1,Ho/.62);
   // turns its head, looks at you, glasses down, a wink, glasses up
