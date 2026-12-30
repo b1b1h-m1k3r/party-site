@@ -42,16 +42,16 @@ start();
  // an iPhone on silent mutes Web Audio, but not a page that is playing media: this file is two seconds of nothing, on repeat
  const quiet=new Audio('snd/quiet.mp3');quiet.loop=true;quiet.preload='auto';
  const mark=()=>sb.setAttribute('aria-pressed',play);
- const tune=()=>{if(!ac||!src)return;const a=sm(10.12,10.8,u),z=sm(16.2,17.4,u),out=film.getBoundingClientRect().bottom<innerHeight*.2,T=ac.currentTime;lp.frequency.setTargetAtTime(out?1100:mx(1300*Math.pow(14,a),2600,z),T,.12);gain.gain.setTargetAtTime(!play?0:out?.35:mx(mx(1.7,.9,a),.6,z),T,.12)};
- const wake=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const p=quiet.play();p&&p.catch(()=>{});if(ac.state!='running'){const r=ac.resume();r&&r.catch(()=>{})}};
+ const tune=()=>{if(!ac||!src)return;const a=sm(10.12,10.8,u),z=sm(16.2,17.4,u),out=film.getBoundingClientRect().bottom<innerHeight*.2,T=ac.currentTime;if(play&&out){if(++away==14){quiet.pause();ac.suspend()}}else if(away){const w=away>=14;away=0;if(play&&w)wake()}lp.frequency.setTargetAtTime(out?1100:mx(1300*Math.pow(14,a),2600,z),T,.12);gain.gain.setTargetAtTime(!play||out?0:mx(mx(1.7,.9,a),.6,z),T,.12)};
+ let away=0;const wake=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const p=quiet.play();p&&p.catch(()=>{});if(ac.state!='running'){const r=ac.resume();r&&r.catch(()=>{})}};
  const load=async()=>{if(src||busy)return;busy=1;try{const d=(await get()).slice(0),buf=await new Promise((r,x)=>{const p=ac.decodeAudioData(d,r,x);p&&p.catch&&p.catch(x)});gain=ac.createGain();gain.gain.value=0;lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1300;src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.connect(lp);lp.connect(gain);gain.connect(ac.destination);src.start(0);setInterval(tune,120);tune()}catch(e){play=false;mark();quiet.pause();console.log('no sound',e&&e.message)}busy=0};
  const sound=v=>{play=v&&!!AC;mark();if(!play){quiet.pause();tune();return}if(!ac){ac=new AC();const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}wake();load();tune()};
  if(!AC)sb.hidden=true;sb.onclick=()=>{said=true;sound(!play)};
  // Step inside is a tap too, so the music may start there, unless you switched it off yourself
  f.addEventListener('submit',()=>{if(!play&&!said)sound(true)});
  // a call, a locked screen or another app can stop it: the next tap brings it back
- for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if(play&&ac&&(ac.state!='running'||quiet.paused))wake()},{passive:true});
- document.addEventListener('visibilitychange',()=>{if(!ac||!play)return;if(document.hidden){quiet.pause();ac.suspend()}else wake()});
+ for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if(play&&ac&&!away&&(ac.state!='running'||quiet.paused))wake()},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(!ac||!play)return;if(document.hidden){quiet.pause();ac.suspend()}else if(!away)wake()});
  const idle0=setInterval(()=>{if(B.classList.contains('up')&&u>.05){clearInterval(idle0);get().catch(()=>{})}},500);inp.addEventListener('focus',()=>get().catch(()=>{}));window.snd=()=>({play,state:ac&&ac.state,ac,gain,src,quiet})}
 
 {const i=$('#who'),z=()=>i.style.fontSize=i.value.length>12?Math.max(20,36*12.5/i.value.length)+'px':'';i.addEventListener('input',z);setInterval(z,400);let k;i.addEventListener('input',()=>{clearTimeout(k);k=setTimeout(()=>{window.typed&&typed(i.value)},140)})}
