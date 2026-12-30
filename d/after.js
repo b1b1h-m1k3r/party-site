@@ -57,17 +57,3 @@ $('#save').onclick=async()=>{const c=document.createElement('canvas');c.width=10
  scriptText(x,'1 AM till sunrise',540,1450,130,9,HOTC);nText(x,'FRIDAY 1 JANUARY 2027',540,1545,46,JOS,'#fff6e6',5);nText(x,'THE FLAMINGO MAFIA',540,1690,40,JOS,'#0e1a2b',7);
  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93)),file=new File([b],'uluwatu-vice.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[file]});return}catch(e){if(e.name=='AbortError')return}}
  let v=$('.sv');if(!v){v=document.createElement('dialog');v.className='sv';v.innerHTML='<img alt="Your Vice Note"><p>Hold the picture to save it</p><button class="btn" type="button">Close</button>';document.body.append(v);v.querySelector('button').onclick=()=>v.close()}if(matchMedia('(pointer:fine)').matches)v.querySelector('p').innerHTML='<a class="btn" download="uluwatu-vice.jpg">Download</a>';const s=URL.createObjectURL(b);v.querySelector('img').src=s;const l=v.querySelector('a');if(l)l.href=s;v.showModal()}}
-
-if(new URLSearchParams(location.search).has('pick')){const P=[
-[['The party','everyone will be','talking about.'],'Be in the story, not in the group chat asking how it was.'],
-[['The party Bali','will still be','talking about','in February.'],'Bus at 5, midnight at El Kabron, sunrise at the villas.'],
-[['The night','everyone will say','they were at.'],'Only a few actually got the card.'],
-[['You’ll be','telling this story','all year.'],'It starts on a bus at 5 PM and ends after sunrise.'],
-[['The New Year’s Eve','they’ll compare','every other one to.'],'Two buses, one countdown, two villas, no bedtime.'],
-[['People will talk.','Give them a reason.'],'New Year’s Eve in Uluwatu, till the sun comes up.'],
-[['Everyone','will ask','where you were.'],'Have a good answer.']];
-const h=$('.cov .big'),p=$('.cov .pit'),bar=document.createElement('div');bar.className='pick';bar.setAttribute('role','group');bar.setAttribute('aria-label','Compare the headlines');let at=0;
-const fit=()=>{h.style.fontSize='';let z=parseFloat(getComputedStyle(h).fontSize);const w=Math.min(innerWidth-24,h.parentElement.clientWidth+(innerWidth<640?0:-20));for(let i=0;i<40&&Math.max(...[...h.children].map(s=>{const r=document.createRange();r.selectNodeContents(s);return r.getBoundingClientRect().width}))>w;i++)h.style.fontSize=(z*=.97)+'px'};
-const show=i=>{at=i;h.replaceChildren(...P[i][0].map((t,k)=>{const s=document.createElement('span');s.textContent=t+' ';if(!k&&t.length<12)s.className='l1';return s}));p.textContent=P[i][1];[...bar.children].forEach((b,k)=>b.setAttribute('aria-pressed',k==i));try{history.replaceState(null,'','?pick='+(i+1)+location.hash)}catch(e){}fit()};
-P.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Headline '+(i+1));b.onclick=()=>show(i);bar.append(b)});document.body.append(bar);document.body.classList.add('picking');addEventListener('resize',fit);
-const n=+new URLSearchParams(location.search).get('pick');show(n>=1&&n<=7?n-1:0);document.fonts&&document.fonts.ready.then(fit);window.pickAt=()=>at}
