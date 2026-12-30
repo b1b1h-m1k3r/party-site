@@ -196,7 +196,7 @@ function noteBack(x,d){const K=d.dk;x.save();x.scale(NK,NK);x.clearRect(0,0,NW,N
  flour(x,c,762,520,INKC);nText(x,'IF CAUGHT',c,824,32,JOS,K,6.4);nText(x,d.caught,c,924,nFit(x,d.caught,DAF,1200,112),DAF,PKC);x.restore()}
 
 // One take. The Vice Note in your hand, into its window, the ride, the gate, the floor, the pool, the sunrise, and back out into the note.
-const FILM={len:20,cover:.42,first:[],then:[['crowd','rear','rearb','rearc','palm','grill'],['m09','m07','m11','h09','h07','h11'],['m10','m12','m08','house','dance','speaker','h10','h12','h12b','h12c','h08'],['drink','float','sofab']]};
+const FILM={len:20,seg:[[0.98, 1.52, 0.75, 2.74], [4.68, 5.1, 0.75, 2.92], [5.1, 5.14, 0.16, 0.35], [5.14, 5.58, 0.85, 3.67], [5.58, 5.68, 0.42, 1.1], [5.68, 6.12, 1.25, 5.17], [6.12, 6.2, 0.16, 0.35], [6.2, 6.52, 0.75, 2.55], [6.52, 6.55, 0.16, 0.35], [6.55, 6.9, 0.75, 2.3], [6.9, 6.98, 0.42, 1.1], [6.98, 7.42, 1.25, 6.37], [8.72, 8.94, 0.75, 2.1], [8.94, 8.97, 0.16, 0.35], [8.97, 9.26, 0.75, 2.1], [9.26, 9.29, 0.16, 0.35], [9.29, 9.6, 1.15, 3.0], [9.6, 9.68, 0.42, 1.1], [9.68, 10.12, 1.25, 5.5], [10.95, 11.5, 1.01, 4.8], [11.78, 12.22, 1.25, 5.63], [12.22, 12.27, 0.16, 0.35], [12.27, 12.68, 1.03, 4.92], [12.68, 12.8, 0.42, 1.1], [12.8, 13.36, 1.25, 4.5], [14.75, 15.18, 0.9, 4.05], [15.18, 15.28, 0.42, 1.1], [15.28, 15.72, 1.25, 3.83], [15.72, 15.76, 0.16, 0.35], [15.76, 16.12, 1.13, 5.61], [16.88, 17.32, 0.75, 2.36], [17.32, 17.38, 0.16, 0.35], [17.38, 17.88, 0.75, 2.36]],cover:.42,first:[],then:[['crowd','rear','rearb','rearc','palm','grill'],['m09','m07','m11','h09','h07','h11'],['m10','m12','m08','house','dance','speaker','h10','h12','h12b','h12c','h08'],['drink','float','sofab']]};
 const V='img/villa/';let D=null,ID=0,NP=null,G=null,mx0=0,my0=0,px=0,py=0,snapAt=0,wT=0;
 // poses of a flamingo sheet: yaw .15 .55 .8 1.05 1.3 1.57 | glasses down in 3 steps, wink | from behind 4.71 ... 2.2
 const FR=[.15,.55,.8,1.05,1.3,1.57],BK=[4.71,4.2,3.7,3.2,2.7,2.2];
@@ -220,7 +220,7 @@ FILM.setName=n=>{const e=E;if(!e||!G)return;D=noteOf(n);const S=n||'You',N=(n||'
   x.textAlign='center';x.fillStyle=INKC;x.font='110px Limelight';x.fillText('The list',w/2,270);x.fillRect(80,310,w-160,7);const Y=[420,0,760,870,980,1090,1200],W=[520,0,430,610,380,560,470];Y.forEach((y,i)=>{if(!y)return;x.fillStyle=INKC;x.beginPath();x.roundRect(190,y-52,W[i],62,8);x.fill();x.strokeStyle='#08767c';x.lineWidth=13;x.lineCap='round';x.beginPath();x.moveTo(92,y-28);x.lineTo(116,y-2);x.lineTo(156,y-56);x.stroke()});
   const z=fit(x,S,'"Mr Dafoe"',230,w*.70);x.font=z+'px "Mr Dafoe"';x.fillStyle=HOTC;x.save();x.translate(w/2,590);x.rotate(-.05);x.fillText(S,0,z*.24);x.strokeStyle=HOTC;x.lineWidth=11;x.lineCap='round';x.beginPath();x.ellipse(0,0,Math.min(430,x.measureText(S).width/2+70),z*.42+30,-.02,.3,TAU+.05);x.stroke();x.restore()}))};
 FILM.init=E=>{for(const [n,t,f,z] of [['t-u','ULUWATU','aq'],['t-v','VICE','face'],['t-m','MAFIA','face'],['t-f','FLAMINGO','aq']])E.canvas(n,1400,n=='t-u'||n=='t-f'?420:620,(x,w,h)=>bigText(x,t,w/2-8,h*.80,fit(x,t,'Limelight',620,w*.90),f));roadArt(E);G=Mirrors(E,false,1500);
- board(E,'bd2',{bg:['#ff8a6b','#f02f68'],ln:'rgba(14,26,43,.20)',draw(x){big(x,'CUBAN BBQ',285,230,'aq');small(x,'All halal. No pork.',392,CREAM,72)}});
+ board(E,'bd2',{bg:['#ff8a6b','#f02f68'],ln:'rgba(14,26,43,.20)',draw(x){big(x,'CUBAN BBQ',285,230,'aq');small(x,'Follow the smell',392,CREAM,72)}});
  for(const [n,t] of [['st1','The'],['st2','presents'],['st3','in']])E.canvas(n,1200,260,(x,w,h)=>scriptText(x,t,w/2,h*.68,fit(x,t,'"Mr Dafoe"',190,w*.9),8,HOTC));
 // one door: flat colour, gold frame, half a sun
  E.canvas('door',900,1720,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0f4a5c');g.addColorStop(1,'#0a2f45');x.fillStyle=INKC;x.fillRect(0,0,w,h);x.fillStyle='#ffc98a';x.fillRect(14,14,w-28,h-28);x.fillStyle=INKC;x.fillRect(44,44,w-88,h-88);x.fillStyle=g;x.fillRect(54,54,w-108,h-108);x.save();x.beginPath();x.rect(54,54,w-108,h-108);x.clip();for(const [r,c] of[[560,'#ffc98a'],[528,'#c93066'],[300,'#ffc98a'],[272,'#0a2f45']]){x.fillStyle=c;x.beginPath();x.arc(w-54,h-54,r,0,TAU);x.fill()}x.restore();x.fillStyle='#ffc98a';x.beginPath();x.roundRect(w-150,720,34,300,17);x.fill()});
@@ -287,7 +287,7 @@ function world(E,u,t,back){const z0=key(CZ,u),y0=key(CY,u),ly=key(CL,u);const fz
  const bob=calm?0:drive&&u>4.3?Math.sin(t*21)*.0012:0;E.cam={x:calm?0:Math.sin(t*.5)*.012,y:y0+bob,z:z0,r:drive?bend*2.2:0,f:1.6,lx:0,ly};
  if(back){const q=sm(17.95,18.5,u);E.fl=[0,0,0];E.ink(q,mixH(D.dk,INKC,.35),'#fff4e2')}
  else if(u<2.75&&u>=2.0){const r=sm(2.02,2.5,u);E.fl=[.13+E.ox*0,.42,.02+r*r*3.6];E.ink(r<.999?1:0,mixH(PKC,'#fff8ec',.42*sm(2.3,2.05,u)),'#fff4ea')}
- else if(fz){const r=1-sm(fz.a,fz.a+.07,u)*sm(fz.b,fz.b-.07,u);E.fl=[0,-.1,r>0?r*r*3+.001:0];E.ink(1,fz.i,fz.p)}
+ else if(fz){const r=1-sm(fz.a,fz.a+.08,u)*sm(fz.b,fz.b-.07,u);E.fl=[0,-.1,r>0?r*r*3+.001:0];E.ink(1,fz.i,fz.p)}
  const hor=ly,my=key([[2,.10],[2.6,.3],[4.2,.62],[5,.50],[8.2,.52],[8.8,.52],[13.4,.52],[14.2,.42],[14.9,.60],[16,.62],[17.2,.12],[18.7,.06]],u),mr=key([[2,.56],[4.2,.34],[8.2,.36],[8.9,.27],[13.2,.28],[14.9,.30],[16,.32],[17.2,.50],[18.7,.52]],u);
  const sx=-bend*34;E.sky({hor:u<4.2?mx(-.62,hor,sm(2.1,3.2,u)):hor,moon:[sx,my,mr],beam:key([[2,.9],[2.5,1.4],[4,1.0],[18,1.0]],u),dawn,sea:-bend*60});
  if(u>2.62||u<2.12||back){const a=u<4.2?0:u<13.5?sm(10.15,10.6,u):u<15.9?sm(13.95,13.6,u):sm(16.2,16.7,u);if(u<2.12&&!back)E.ball(.03,y0+(.10-ly),z0+1.6,.56,{T:t*.6});else if(a)E.ball(E.cam.x+sx*4/1.6,y0+(my-ly)*4/1.6,z0+4,mr*4/1.6,{T:t*.6,a,tint:[1,.86,.55,.55*dawn]})}
@@ -357,19 +357,21 @@ const caps=[...document.querySelectorAll('.sub,.say,.intro')].map(e=>({e,a:+e.da
 let top0=1,low=0,touched=performance.now();for(const e of['touchstart','pointerdown','pointermove','keydown'])addEventListener(e,()=>touched=performance.now(),{passive:true});
 let E=null,u=0,goal=0,W=1,H=1,unit=1,dpr=1,seen=-1,last=0,t=1.5,avg=12,slow=0,frame=0,idle=0;
 try{E=Engine(cv);E&&E.check()}catch(e){console.warn(e.message);E=null}
-const place=()=>cl((scrollY-film.offsetTop)/unit,0,FILM.len);
-function measure(){const w=stage.clientWidth,h=stage.clientHeight;const same=w==W;W=w;H=h;unit=(film.offsetHeight-H)/FILM.len;goal=place();if(!same)u=goal;if(E)E.size(W,H,dpr)}
+const MAP=(()=>{const M=[[0,0]];let s=0,p=0;for(const [a,b,w] of FILM.seg||[]){if(a>p){s+=a-p;M.push([a,s])}s+=w;M.push([b,s]);p=b}s+=FILM.len-p;M.push([FILM.len,s]);return M})();FILM.S=MAP.at(-1)[1];
+const lin=(x,i,j)=>{let k=1;while(k<MAP.length-1&&MAP[k][i]<x)k++;const a=MAP[k-1],b=MAP[k];return a[j]+(b[j]-a[j])*(b[i]>a[i]?cl((x-a[i])/(b[i]-a[i]),0,1):1)},toU=s=>lin(s,1,0),toS=u=>lin(u,0,1);let s=0;
+const place=()=>cl((scrollY-film.offsetTop)/unit,0,FILM.S);
+function measure(){const w=stage.clientWidth,h=stage.clientHeight;const same=w==W;W=w;H=h;unit=(film.offsetHeight-H)/FILM.S;goal=place();if(!same)u=toU(s=goal);if(E)E.size(W,H,dpr)}
 function words(){for(const c of caps){const i=.06,o0=u<=c.a||u>=c.b?0:Math.min(sm(c.a,c.a+i,u),sm(c.b,c.b-i,u));let o=o0;if(idle>140&&c.o>=0){const w=o>.45?1:0;o=calm?w:c.o+(w-c.o)*.18;if(Math.abs(o-w)<.02)o=w}if(o!=c.o){c.o=o;c.e.style.opacity=o;c.e.style.visibility=o?'visible':'hidden'}}if(cov){const o=sm(FILM.cover||.5,.08,u);cov.style.opacity=o;cov.style.visibility=o?'visible':'hidden'}
  const past=film.getBoundingClientRect().bottom<innerHeight*.6;const B=document.body.classList;B.toggle('pl',u>.5&&!past);B.toggle('quiet',u>.5&&!past&&performance.now()-touched>2600&&u<FILM.len-.6);B.toggle('hint',u>.5&&u<3.3)}
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(60,now-last||16);last=now;goal=place();if(film.getBoundingClientRect().bottom<0||document.hidden){u=goal;return}
- const mv=Math.abs(goal-u)>.0004;u=mv?u+(goal-u)*(calm?1:1-Math.exp(-dt/95)):goal;idle=mv?0:idle+dt;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(60,now-last||16);last=now;goal=place();if(film.getBoundingClientRect().bottom<0||document.hidden){u=toU(s=goal);return}
+ const gap=goal-s,mv=Math.abs(gap)>.0004,lim=(1.7+Math.max(0,Math.abs(gap)-1.6)*3)*dt/1000;s=mv?s+(calm?gap:cl(gap*(1-Math.exp(-dt/95)),-lim,lim)):goal;u=toU(s);idle=mv?0:idle+dt;
  if(calm){if(!mv&&!E?.dirty&&frame>4)return}else t+=dt/1000;frame++;
  // lower the resolution a little on phones that can't keep up, raise it again when they rest
  if(!window.FIX){avg+=(dt-avg)*.06;if(frame>50&&avg>23&&dpr>.9){dpr*=.84;avg=15;low++;E&&E.size(W,H,dpr);frame=1}}
  if(!window.FIX&&idle>900&&avg<18&&dpr<top0*.98&&low<4&&frame>90){dpr=Math.min(top0,dpr*1.19);E&&E.size(W,H,dpr);frame=1}
  if(E){E.dirty=0;E.ox=E.wide>1.35?-E.hw*.44*sm((FILM.cover||.5)+.75,.15,u):0;E.begin(t);FILM.draw(E,u,t,dt/1000)}words()}
-async function start(){dpr=window.FIX||Math.min(devicePixelRatio||1,2.5,Math.sqrt(5e6/(stage.clientWidth*stage.clientHeight)));top0=dpr;measure();u=goal;if(!E){document.body.classList.add('nogl')}
+async function start(){dpr=window.FIX||Math.min(devicePixelRatio||1,2.5,Math.sqrt(5e6/(stage.clientWidth*stage.clientHeight)));top0=dpr;measure();u=toU(s=goal);if(!E){document.body.classList.add('nogl')}
  try{await Promise.all(['40px Limelight','40px "Mr Dafoe"','700 40px "Josefin Sans"'].map(f=>document.fonts.load(f,'AaÖ’')))}catch(e){}
  if(E){await E.load(FILM.first||[]);FILM.init&&FILM.init(E);document.body.classList.add('up');for(const g of FILM.then||[])E.load(g)}requestAnimationFrame(loop)}
 addEventListener('resize',measure);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();E=null;document.body.classList.add('nogl')});
-window.go=x=>{scrollTo(0,film.offsetTop+x*unit);u=goal=x};window.shotReady=()=>E&&!E.mis;
+window.go=x=>{s=goal=toS(x);scrollTo(0,film.offsetTop+s*unit);u=x};window.shotReady=()=>E&&!E.mis;
