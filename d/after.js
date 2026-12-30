@@ -37,13 +37,13 @@ start();
  f.addEventListener('submit',e=>{e.preventDefault();inp.blur();put(inp.value);setTimeout(()=>{measure();if(calm)scrollTo(0,film.offsetTop+unit*1.4);else set(true)},120)});
  $('#recast').onclick=()=>{put('');inp.value='';scrollTo({top:film.offsetTop,behavior:'instant'});setTimeout(()=>inp.focus({preventScroll:true}),60)};
  // the music is always on. Phones only allow sound after a tap, so every tap tries until it plays
- const sb=$('#snd'),au=new Audio('snd/track.mp3');au.loop=true;au.preload='auto';au.volume=.75;B.append(sb);let mute=false;try{mute=sessionStorage.getItem('mute')=='1'}catch(e){}
+ const sb=$('#snd'),au=new Audio('snd/vice.mp3');au.loop=true;au.preload='auto';au.volume=.9;B.append(sb);let mute=false;try{mute=sessionStorage.getItem('mute')=='1'}catch(e){}
  const mark=()=>{sb.setAttribute('aria-pressed',!mute);sb.setAttribute('aria-label',mute?'Music off':'Music on')};mark();
  const start=()=>{if(mute||document.hidden||!au.paused)return;const p=au.play();p&&p.catch(()=>{})};
  sb.onclick=e=>{e.stopPropagation();if(!mute&&au.paused)return start();mute=!mute;try{sessionStorage.setItem('mute',mute?'1':'0')}catch(e){}mark();mute?au.pause():start()};
  for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,x=>{if(!(x.target.closest&&x.target.closest('#snd')))start()},{passive:true,capture:true});
  document.addEventListener('visibilitychange',()=>document.hidden?au.pause():start());f.addEventListener('submit',start);start();
- if('mediaSession'in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:'Uluwatu Vice',artist:'Ether Disco by Kevin MacLeod'})}catch(e){}
+ if('mediaSession'in navigator&&window.MediaMetadata)try{navigator.mediaSession.metadata=new MediaMetadata({title:'Uluwatu Vice'})}catch(e){}
  window.snd=()=>({mute,au})}
 
 {const i=$('#who'),z=()=>i.style.fontSize=i.value.length>12?Math.max(20,36*12.5/i.value.length)+'px':'';i.addEventListener('input',z);setInterval(z,400);let k;i.addEventListener('input',()=>{clearTimeout(k);k=setTimeout(()=>{window.typed&&typed(i.value)},140)})}
