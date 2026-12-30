@@ -237,3 +237,4 @@ html:has(body.d){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .get .menu{grid-column:1/-1}.get .menu div{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}.get .menu p{max-width:32em}@media(min-width:900px){.get .menu div{grid-template-columns:repeat(3,1fr);gap:36px}}
 #rd .fr{margin:30px 0 22px;padding:20px 16px 20px;border-radius:14px;background:#ffd9e2}#rd .fr h3{font:400 28px/1.1 Limelight,serif;margin:0 0 8px}#rd .fr p{margin:0 0 16px;text-wrap:balance}#rd .fr .btn{margin:0}
 @media(max-width:380px){#rd .btn{font-size:18px;padding-inline:8px}#rd .fr h3{font-size:25px}}
+.rsvp label small{display:block;font-weight:600;font-size:16px;line-height:1.3;margin-top:2px}
