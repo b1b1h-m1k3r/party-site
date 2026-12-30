@@ -196,7 +196,7 @@ function noteBack(x,d){const K=d.dk;x.save();x.scale(NK,NK);x.clearRect(0,0,NW,N
  flour(x,c,762,520,INKC);nText(x,'IF CAUGHT',c,824,32,JOS,K,6.4);nText(x,d.caught,c,924,nFit(x,d.caught,DAF,1200,112),DAF,PKC);x.restore()}
 
 // One take. The Vice Note in your hand, into its window, the ride, the gate, the floor, the pool, the sunrise, and back out into the note.
-const FILM={len:12.1,seg:[[0, 0.98, 0.9, 2.2], [0.98, 1.52, 0.7, 2.3], [1.52, 2.6, 0.8, 1.7], [2.6, 3.2, 0.7, 2], [3.2, 3.78, 1.1, 3.8], [3.78, 3.95, 0.2, 0.6], [3.95, 4.25, 0, 0], [4.25, 4.35, 0.1, 0.3], [4.35, 5.35, 1.0, 3.3], [5.35, 8.6, 0, 0], [8.6, 8.72, 0.12, 0.4], [8.72, 8.94, 0.55, 1.4], [8.94, 8.97, 0.1, 0.3], [8.97, 9.26, 0.55, 1.4], [9.26, 9.29, 0.1, 0.3], [9.29, 9.6, 1.1, 2.9], [9.6, 10.2, 0.35, 1.1], [10.2, 10.98, 0.45, 1.9], [10.98, 11.45, 0.9, 3.3], [11.45, 11.5, 0.08, 0.25], [11.5, 12.1, 1.0, 3.2]],cuts:[4.4, 5.5],cover:.42,first:[],then:[['crowd','rear','rearb','rearc','palm','grill'],['m09','m07','m11','h09','h07','h11'],['m10','m12','m08','house','dance','speaker','h10','h12','h12b','h12c','h08'],['drink','float','sofab']]};
+const FILM={len:12.1,seg:[[0, 0.98, 0.594, 2.2], [0.98, 1.52, 0.462, 2.3], [1.52, 2.6, 0.528, 1.7], [2.6, 3.2, 0.462, 2], [3.2, 3.78, 0.726, 3.8], [3.78, 3.95, 0.132, 0.6], [3.95, 4.25, 0.0, 0], [4.25, 4.35, 0.066, 0.3], [4.35, 5.35, 0.66, 3.3], [5.35, 8.6, 0.0, 0], [8.6, 8.72, 0.0792, 0.4], [8.72, 8.94, 0.363, 1.4], [8.94, 8.97, 0.066, 0.3], [8.97, 9.26, 0.363, 1.4], [9.26, 9.29, 0.066, 0.3], [9.29, 9.6, 0.726, 2.9], [9.6, 10.2, 0.231, 1.1], [10.2, 10.98, 0.297, 1.9], [10.98, 11.45, 0.594, 3.3], [11.45, 11.5, 0.0528, 0.25], [11.5, 12.1, 0.66, 3.2]],cuts:[2.904, 3.63],cover:.42,first:[],then:[['crowd','rear','rearb','rearc','palm','grill'],['m09','m07','m11','h09','h07','h11'],['m10','m12','m08','house','dance','speaker','h10','h12','h12b','h12c','h08'],['drink','float','sofab']]};
 const V='img/villa/';let D=null,ID=0,NP=null,G=null,mx0=0,my0=0,px=0,py=0,snapAt=0,wT=0;
 // poses of a flamingo sheet: yaw .15 .55 .8 1.05 1.3 1.57 | glasses down in 3 steps, wink | from behind 4.71 ... 2.2
 const FR=[.15,.55,.8,1.05,1.3,1.57],BK=[4.71,4.2,3.7,3.2,2.7,2.2];
@@ -378,7 +378,7 @@ if(window.DeviceOrientationEvent&&!DeviceOrientationEvent.requestPermission)addE
 // The scroll film: turns the scroll position into u and hands it to FILM.draw, shows the captions, and keeps the page smooth.
 const $=s=>document.querySelector(s),film=$('.film'),stage=$('.stage'),cv=$('#cv'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const caps=[...document.querySelectorAll('.sub,.say,.intro,.stop')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,o:-1})),cov=$('.cov');
-let top0=1,low=0,touched=performance.now();for(const e of['touchstart','pointerdown','pointermove','keydown'])addEventListener(e,()=>touched=performance.now(),{passive:true});
+const SLOW=document.body.classList.contains('d')?.66:1;let top0=1,low=0,touched=performance.now();for(const e of['touchstart','pointerdown','pointermove','keydown'])addEventListener(e,()=>touched=performance.now(),{passive:true});
 let E=null,u=0,goal=0,W=1,H=1,unit=1,dpr=1,seen=-1,last=0,t=1.5,avg=12,slow=0,frame=0,idle=0;
 try{E=Engine(cv);E&&E.check()}catch(e){console.warn(e.message);E=null}
 const MAP=(()=>{const M=[[0,0]];let s=0,p=0;for(const [a,b,w] of FILM.seg||[]){if(a>p){s+=a-p;M.push([a,s])}s+=w;M.push([b,s]);p=b}s+=FILM.len-p;M.push([FILM.len,s]);return M})();FILM.S=MAP.at(-1)[1];
@@ -388,7 +388,7 @@ function measure(){const w=stage.clientWidth,h=stage.clientHeight;const same=w==
 function words(){for(const c of caps){const i=Math.min(.06,(c.b-c.a)*.22),o0=u<=c.a||u>=c.b?0:Math.min(sm(c.a,c.a+i,u),sm(c.b,c.b-i,u));let o=o0;if(idle>140&&c.o>=0){const w=o>.45?1:0;o=calm?w:c.o+(w-c.o)*.18;if(Math.abs(o-w)<.02)o=w}if(o!=c.o){c.o=o;c.e.style.opacity=o;c.e.style.visibility=o?'visible':'hidden'}}if(cov){const o=sm(FILM.cover||.5,.08,u);cov.style.opacity=o;cov.style.visibility=o?'visible':'hidden'}
  const past=film.getBoundingClientRect().bottom<innerHeight*.6;const B=document.body.classList;B.toggle('pl',u>.5&&!past);B.toggle('quiet',u>.5&&!past&&performance.now()-touched>2600&&u<FILM.len-.6);B.toggle('hint',u>.5&&u<2.2)}
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(60,now-last||16);last=now;goal=place();if(film.getBoundingClientRect().bottom<0||film.getBoundingClientRect().top>innerHeight*1.2||document.hidden){u=toU(s=goal);return}
- const gap=goal-s,mv=Math.abs(gap)>.0004,lim=(1.7+Math.max(0,Math.abs(gap)-1.6)*3)*dt/1000;s=mv?s+(calm?gap:cl(gap*(1-Math.exp(-dt/95)),-lim,lim)):goal;u=toU(s);idle=mv?0:idle+dt;
+ const gap=goal-s,mv=Math.abs(gap)>.0004,lim=SLOW*(1.7+Math.max(0,Math.abs(gap)/SLOW-1.6)*3)*dt/1000;s=mv?s+(calm?gap:cl(gap*(1-Math.exp(-dt/95)),-lim,lim)):goal;u=toU(s);idle=mv?0:idle+dt;
  if(calm){if(!mv&&!E?.dirty&&frame>4)return}else t+=dt/1000;frame++;
  // lower the resolution a little on phones that can't keep up, raise it again when they rest
  if(!window.FIX){avg+=(dt-avg)*.06;if(frame>50&&avg>23&&dpr>.9){dpr*=.84;avg=15;low++;E&&E.size(W,H,dpr);frame=1}}

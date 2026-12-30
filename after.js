@@ -57,3 +57,15 @@ $('#save').onclick=async()=>{const c=document.createElement('canvas');c.width=10
  scriptText(x,'1 AM till sunrise',540,1450,130,9,HOTC);nText(x,'FRIDAY 1 JANUARY 2027',540,1545,46,JOS,'#fff6e6',5);nText(x,'THE FLAMINGO MAFIA',540,1690,40,JOS,'#0e1a2b',7);
  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93)),file=new File([b],'uluwatu-vice.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[file]});return}catch(e){if(e.name=='AbortError')return}}
  let v=$('.sv');if(!v){v=document.createElement('dialog');v.className='sv';v.innerHTML='<img alt="Your Vice Note"><p>Hold the picture to save it</p><button class="btn" type="button">Close</button>';document.body.append(v);v.querySelector('button').onclick=()=>v.close()}if(matchMedia('(pointer:fine)').matches)v.querySelector('p').innerHTML='<a class="btn" download="uluwatu-vice.jpg">Download</a>';const s=URL.createObjectURL(b);v.querySelector('img').src=s;const l=v.querySelector('a');if(l)l.href=s;v.showModal()}}
+
+// Finding your way: how far you are, an arrow that says there is more, and a menu once the film is over
+{const B=document.body,cue=$('#cue'),bar=$('#bar i'),ply=$('#ply'),plan=$('#plan');
+ const how=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};addEventListener('scroll',how,{passive:true});addEventListener('resize',how);how();
+ const atEnd=()=>scrollY>=film.offsetTop+(FILM.S-.12)*unit;
+ const next=()=>plan.scrollIntoView({behavior:calm?'auto':'smooth'});
+ cue.onclick=()=>{if(atEnd())next();else if(calm)scrollBy(0,innerHeight*.8);else if(!B.classList.contains('playing'))ply.click()};
+ // the film doesn't stop at its last picture: it goes on to the plan, unless somebody is holding the page
+ let was=false;new MutationObserver(()=>{const p=B.classList.contains('playing');if(was&&!p&&atEnd()){const y=scrollY;setTimeout(()=>{if(Math.abs(scrollY-y)<3&&!B.classList.contains('playing'))next()},500)}was=p}).observe(B,{attributes:true,attributeFilter:['class']});
+ const ls=[...document.querySelectorAll('#nav a')],ts=ls.map(a=>$(a.getAttribute('href')));let cur=-2;
+ const mark=()=>{let k=-1;ts.forEach((t,i)=>{const r=t.getBoundingClientRect();if(r.top<innerHeight*.45)k=i});if(k==ls.length-1&&ts[k].getBoundingClientRect().bottom<innerHeight*.3)k=-1;if(k!=cur){cur=k;ls.forEach((a,i)=>i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}};addEventListener('scroll',mark,{passive:true});mark();
+ const T=e=>/^(text|tel|search|)$/.test(e.target.type||'x')&&e.target.matches('input');addEventListener('focusin',e=>T(e)&&B.classList.add('typing'));addEventListener('focusout',()=>B.classList.remove('typing'))}
